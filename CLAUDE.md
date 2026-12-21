@@ -10,6 +10,11 @@ Repo für Prüfungs-Cheatsheets (LaTeX). Ein Ordner pro Fach, z. B. `Informatik 
 - **Direkt auf `main` pushen ist erlaubt** (kein Feature-Branch, kein PR nötig).
 - Das gebaute `cheatsheet.pdf` mitcommitten (die `.gitignore` erlaubt genau diese Datei), damit der
   User es direkt ansehen kann.
+- **Fehler im Wunsch des Users:** Will der User etwas aufs Cheatsheet, das offensichtlich falsch ist,
+  es **nicht** einfach einbauen. Stattdessen zuerst deutlich sichtbar warnen (eigener, fett
+  markierter Absatz ganz am Anfang der Antwort, z. B. „⚠️ **Achtung: … ist so nicht korrekt**“),
+  kurz begründen, einen Korrekturvorschlag machen und auf seine Bestätigung warten. Erst danach
+  die Anpassung vornehmen.
 - Unklare Fachinhalte nicht erfinden: lieber nachfragen oder in der Antwort markieren, was
   geprüft werden sollte.
 
