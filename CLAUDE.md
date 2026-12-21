@@ -82,12 +82,15 @@ echten `\input` entfernen.
   - kein `listings` (kein Code); `algpseudocodex` ist noch da (z. B. für Gauss-Elimination).
   - kleinere Abstände um abgesetzte Formeln (`\abovedisplayskip` usw. in `src/header.tex`) und
     `\arraycolsep` 2pt (schmalere Matrizen).
-  - Lin-Alg-Shortcuts in `src/newcommands.tex`: `\C`, `A\T` (transponiert), `A\inv`, `\rank`,
+  - Lin-Alg-Shortcuts in `src/newcommands.tex`: `\C`, `A\T` (transponiert), `A\Hm` (konj. transponiert, `\H` ist ein Akzent), `A\inv`, `\rank`,
     `\Span`, `\Img`, `\Null`, `\Col`, `\diag`, `\trace{A}`, `\norm{x}`, `\abs{x}`,
     `\pmat{a & b \\ c & d}` (runde Klammern), `\vmat{...}` (Determinante), dazu `\bm{...}` (eckig).
     Achtung: `\pm` ist ± – nicht überschreiben.
   - Wegen `\linespread{0.5}` kleben Matrixzeilen aneinander: abgesetzte Matrizen in
     `{\small\linespread{0.9}\selectfont\[ ... \]}` setzen (`\arraystretch` hilft nicht).
+  - Spalten sind nur ~158pt breit: Tabellen mit 2 Formeln pro Zeile passen meist nicht. Listen von
+    Formeln als Fliesstext setzen, der nicht in Formeln umbricht (Muster: „Rechenregeln“ in
+    `sections/Matrizen.tex`, `\binoppenalty=\relpenalty=10000`, `\raggedright`).
 
 ## Bauen
 
