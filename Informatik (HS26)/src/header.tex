@@ -22,7 +22,7 @@
 	% \usepackage{libertine}
 	% \usepackage{libertinust1math}
 
-\usepackage[english]{babel}			% ngerman for German hyphenation
+\usepackage[english, ngerman]{babel}	% German hyphenation (last language is the main one)
 \usepackage[stretch=25, shrink=25]{microtype}	% aggressive space saving
 \linespread{0.5}					% tight lines; raise it if text starts to collide
 \frenchspacing						% no extra space after full stops
@@ -84,9 +84,10 @@
 % ---- Code and pseudocode ---------------------------------------------------
 
 % listings needs no -shell-escape and no Python, unlike minted. Set the
-% language per listing: \begin{lstlisting}[language=Python]
+% language per listing if not C++: \begin{lstlisting}[language=Python]
 \usepackage{listings}
 \lstset{
+	language			= C++,				% default; override per listing with [language=...]
 	basicstyle			= \linespread{1}\footnotesize\ttfamily,	% normal spacing, so the rule on the left is unbroken
 	keywordstyle		= \color{blue!70!black}\bfseries,
 	commentstyle		= \color{gray},

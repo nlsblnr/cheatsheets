@@ -1,0 +1,77 @@
+# CLAUDE.md
+
+Repo für Prüfungs-Cheatsheets (LaTeX). Ein Ordner pro Fach, z. B. `Informatik (HS26)/`.
+
+## Zusammenarbeit
+
+- Mit dem User auf **Deutsch** kommunizieren; Stil der Antworten an bisherige Konversationen anlehnen.
+- Wenn der User neuen Inhalt will: die LaTeX-Dateien direkt anpassen, bauen, Seitenzahl prüfen,
+  committen und pushen.
+- **Direkt auf `main` pushen ist erlaubt** (kein Feature-Branch, kein PR nötig).
+- Das gebaute `cheatsheet.pdf` mitcommitten (die `.gitignore` erlaubt genau diese Datei), damit der
+  User es direkt ansehen kann.
+- Unklare Fachinhalte nicht erfinden: lieber nachfragen oder in der Antwort markieren, was
+  geprüft werden sollte.
+
+## Informatik (HS26)
+
+- Limit: **max. 8 Seiten** (4 A4-Blätter, beidseitig). Nach jedem Build prüfen:
+  `pdfinfo cheatsheet.pdf | grep Pages`. Wird es knapp, dem User Bescheid geben und Kürzungen
+  vorschlagen (siehe „Platz sparen“).
+- Kurs ist offenbar ETH „Informatik“ (C++, PRE/POST-Bedingungen, Fliesskommazahlen F*). Default-Sprache
+  in `lstlisting` ist deshalb C++.
+- Inhalt auf Deutsch (babel `ngerman`, Schweizer Schreibweise: „ss“ statt „ß“), Fachbegriffe gern
+  englisch wie in der Vorlesung.
+- Zulässige Mindestschriftgrösse/sonstige Regeln sind nicht bekannt – Vorlage nutzt 10pt, 5 Spalten,
+  A4 quer. Nicht ohne Rückfrage verkleinern.
+
+### Struktur
+
+| Datei | Zweck |
+| --- | --- |
+| `cheatsheet.tex` | Setzt das Sheet zusammen: eine `\input{sections/...}`-Zeile pro Thema (Reihenfolge = Reihenfolge im PDF). |
+| `sections/*.tex` | Inhalt, eine Datei pro Thema. Neue Datei aus `sections/_Vorlage.tex` kopieren (erste Zeile `% !TEX root = ../cheatsheet.tex`). Dateinamen ohne Leerzeichen, `Thema_Name.tex`. |
+| `src/header.tex` | Layout (Seite, Font Carlito, Spalten, Listen, Heading-Balken, listings-Stil). |
+| `src/newcommands.tex` | Helfer + eigene Shortcuts (unten bei „Yours“ ergänzen). |
+| `images/` | Bilder (z. B. zugeschnittene Folien-Screenshots). |
+
+Solange keine Section existiert, steht in `cheatsheet.tex` ein `\mbox{}`-Platzhalter – beim ersten
+echten `\input` entfernen.
+
+### Bausteine der Vorlage
+
+- Überschriften: `\section` (roter Balken), `\subsection` (dunkelgrau), `\subsubsection` (hellgrau),
+  `\paragraph{Begriff}` (run-in, unterstrichen).
+- Bild: `\colpic[0.9]{datei}` (Anteil der Spaltenbreite, Default 0.5, Endung weglassen).
+- Box für Wichtiges: `\begin{kasten}{Titel} ... \end{kasten}`.
+- Code: `\begin{lstlisting} ... \end{lstlisting}` (C++), inline `\lstinline|...|`.
+  Umlaute in Code sind via `literate` abgedeckt.
+- Pseudocode: `\begin{algorithmic}[1] \State ... \For{} \EndFor \end{algorithmic}` (algpseudocodex).
+- Tabellen: `booktabs`, `tabularx` (`\begin{tabularx}{\columnwidth}{|X|X|}`), Mathe-Spaltentypen
+  `L`, `C`, `R` (Zellen automatisch in `$...$`).
+- Mathe-Shortcuts: `\N \Z \Q \R`, `\bigO`, `\floor{}`, `\ceil*{}`, `\mat{A}`, `\bm{a \\ b}`, `\dd x`,
+  `\impl`, `\ifff`; Farben `\red{}`, `\blue{}`, `\gray{}`.
+- `\newcolumn` springt in die nächste Spalte.
+- Die ursprünglichen Beispiel-Sections des TAs (mit Anwendungsbeispielen aller Bausteine) liegen in
+  der Git-History: `git show 2646377:"Informatik (HS26)/sections/<Datei>.tex"`
+  (Start_Here, Headings_and_Lists, Math, Tables, Pictures_and_Boxes, Code_and_Pseudocode,
+  Squeezing_More_In, Writing_a_Good_Cheat_Sheet, Disclaimer).
+
+### Platz sparen (Reihenfolge der Massnahmen)
+
+1. Tabelle/Formel statt Satz, Abkürzungen (w/, w/o, iff, s.t., ⇒), Bilder kleiner (`\colpic[0.6]`).
+2. `{\small ...}` um dichte Teile, `\setlength{\tabcolsep}{2pt}` in Tabellen.
+3. Erst nach Rückfrage: 6 Spalten (`multicols*{6}`), kleinere Ränder als 5 mm, kleinere Schrift.
+
+## Bauen
+
+```bash
+cd "Informatik (HS26)" && latexmk -pdf -interaction=nonstopmode cheatsheet.tex
+```
+
+Danach Log auf Fehler und `Overfull \hbox` prüfen. Build-Artefakte (`*.aux`, `*.log`, …) sind ignoriert.
+In einem frischen Cloud-Container ist TeX nicht installiert:
+
+```bash
+apt-get update && apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-extra texlive-lang-german texlive-science texlive-plain-generic lmodern latexmk poppler-utils
+```

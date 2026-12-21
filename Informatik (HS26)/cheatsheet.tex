@@ -5,7 +5,8 @@
 %   sections/*.tex       the content, one file per topic
 %   images/              your pictures
 %
-% Build with  latexmk -pdf cheatsheet.tex  or Overleaf's Recompile button.
+% Build with  latexmk -pdf cheatsheet.tex
+% Limit: at most 8 pages (4 A4 sheets, double-sided).
 
 % PREAMBLE
 	\input{src/header.tex}
@@ -13,21 +14,13 @@
 
 \begin{document}
 
-% \input{sections/Disclaimer.tex}		% a cover page, for sheets you share
-
 \begin{multicols*}{5}
 
 	% One line per topic: reorder the lines to reorder the sheet,
 	% comment one out to leave that topic out for now.
+	% New topic: copy sections/_Vorlage.tex and add an \input line here.
 
-	\input{sections/Start_Here.tex}
-	\input{sections/Headings_and_Lists.tex}
-	\input{sections/Math.tex}
-	\input{sections/Tables.tex}
-	\input{sections/Pictures_and_Boxes.tex}
-	\input{sections/Code_and_Pseudocode.tex}
-	\input{sections/Squeezing_More_In.tex}
-	\input{sections/Writing_a_Good_Cheat_Sheet.tex}
+	\mbox{}		% placeholder until the first section is added; remove then
 
 \end{multicols*}
 

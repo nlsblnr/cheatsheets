@@ -9,7 +9,7 @@
 *.xdv
 build.log
 
-# PDFs are build output, except the compiled example
+# PDFs are build output, except the compiled sheet
 *.pdf
 !cheatsheet.pdf
 
