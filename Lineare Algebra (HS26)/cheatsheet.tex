@@ -1,0 +1,27 @@
+% cheatsheet.tex: puts the sheet together.
+%
+%   src/header.tex       the layout: page, font, columns, heading bars
+%   src/newcommands.tex  helpers (\colpic, kasten) and your shortcuts
+%   sections/*.tex       the content, one file per topic
+%   images/              your pictures
+%
+% Build with  latexmk -pdf cheatsheet.tex
+% Limit: at most 2 pages (1 A4 sheet, double-sided).
+
+% PREAMBLE
+	\input{src/header.tex}
+	\input{src/newcommands.tex}
+
+\begin{document}
+
+\begin{multicols*}{5}
+
+	% One line per topic: reorder the lines to reorder the sheet,
+	% comment one out to leave that topic out for now.
+	% New topic: copy sections/_Vorlage.tex and add an \input line here.
+
+	\mbox{}	% placeholder until the first \input; remove it then
+
+\end{multicols*}
+
+\end{document}

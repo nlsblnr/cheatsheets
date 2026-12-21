@@ -1,6 +1,8 @@
 # CLAUDE.md
 
-Repo für Prüfungs-Cheatsheets (LaTeX). Ein Ordner pro Fach, z. B. `Informatik (HS26)/`.
+Repo für Prüfungs-Cheatsheets (LaTeX). Ein Ordner pro Fach: `Informatik (HS26)/`, `Lineare Algebra (HS26)/`.
+Beide nutzen dieselbe Vorlage (Struktur, Bausteine und „Platz sparen“ unter Informatik gelten auch für
+Lineare Algebra, Abweichungen stehen im jeweiligen Abschnitt).
 
 ## Zusammenarbeit
 
@@ -68,10 +70,28 @@ echten `\input` entfernen.
 2. `{\small ...}` um dichte Teile, `\setlength{\tabcolsep}{2pt}` in Tabellen.
 3. Erst nach Rückfrage: 6 Spalten (`multicols*{6}`), kleinere Ränder als 5 mm, kleinere Schrift.
 
+## Lineare Algebra (HS26)
+
+- Limit: **max. 2 Seiten** (1 A4-Blatt, beidseitig) – sehr knapp, also von Anfang an dicht schreiben
+  (Formeln/Tabellen statt Sätze). Nach jedem Build `pdfinfo cheatsheet.pdf | grep Pages`; ab ca.
+  1,5 Seiten dem User Bescheid geben und Kürzungen vorschlagen.
+- Gleiches Layout wie Informatik (10pt, 5 Spalten, A4 quer, Carlito); nicht ohne Rückfrage ändern.
+- Inhalt auf Deutsch (Schweizer Schreibweise), Fachbegriffe/Notation wie in der Vorlesung – Notation
+  (z. B. `N(A)`/`ker A`, `C(A)`/`im A`, Zeilen- vs. Spaltenvektoren) beim User erfragen, wenn unklar.
+- Unterschiede zur Informatik-Vorlage:
+  - kein `listings` (kein Code); `algpseudocodex` ist noch da (z. B. für Gauss-Elimination).
+  - kleinere Abstände um abgesetzte Formeln (`\abovedisplayskip` usw. in `src/header.tex`) und
+    `\arraycolsep` 2pt (schmalere Matrizen).
+  - Lin-Alg-Shortcuts in `src/newcommands.tex`: `\C`, `A\T` (transponiert), `A\inv`, `\rank`,
+    `\Span`, `\Img`, `\Null`, `\Col`, `\diag`, `\trace{A}`, `\norm{x}`, `\abs{x}`,
+    `\pmat{a & b \\ c & d}` (runde Klammern), `\vmat{...}` (Determinante), dazu `\bm{...}` (eckig).
+    Achtung: `\pm` ist ± – nicht überschreiben.
+
 ## Bauen
 
 ```bash
 cd "Informatik (HS26)" && latexmk -pdf -interaction=nonstopmode cheatsheet.tex
+cd "Lineare Algebra (HS26)" && latexmk -pdf -interaction=nonstopmode cheatsheet.tex
 ```
 
 Danach Log auf Fehler und `Overfull \hbox` prüfen. Build-Artefakte (`*.aux`, `*.log`, …) sind ignoriert.
