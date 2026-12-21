@@ -1,0 +1,53 @@
+% !TEX root = ../cheatsheet.tex
+\section{Ausdrücke \& Operatoren}
+
+	\subsection{Präzedenz (bindet stärker)}
+
+		\begin{kasten}{Faustregel}
+			unär logisch \texttt{!} $>$ binär arithmetisch $>$ relational $>$ binär logisch
+		\end{kasten}
+
+		Klammern unnötig, beide Zeilen sind gleich:
+\begin{lstlisting}
+7 + x < y && y != 3 * z || !b
+((7 + x) < y) && (y != (3 * z)) || (!b)
+\end{lstlisting}
+
+	\subsection{Assoziativität}
+
+		\paragraph{Links} \lstinline|a - b - c| $=$ \lstinline|(a - b) - c|,
+		\lstinline|a / b * c| $=$ \lstinline|(a / b) * c|
+
+		\paragraph{Rechts} \lstinline|a = b = c| $=$ \lstinline|a = (b = c)|,
+		\lstinline|!-a| $=$ \lstinline|!(-a)|
+
+		\begin{center}
+			\setlength{\tabcolsep}{2pt}
+			\begin{tabular}{@{}l l l@{}}
+				\toprule
+				\rowcolor{subsubsec-bg} \textbf{Operatoren} & \textbf{Art} & \textbf{Assoz.} \\
+				\midrule
+				\lstinline|a++ a-- f() a[i]|		& postfix		& links		\\
+				\lstinline|++a --a ! -a +a|			& unär		& \red{rechts}	\\
+				\lstinline|* / %|					& mult.		& links		\\
+				\lstinline|+ -|						& additiv		& links		\\
+				\lstinline|<< >>|					& Stream		& links		\\
+				\lstinline|< <= > >=|				& relat.		& links		\\
+				\lstinline|== !=|					& Gleichh.	& links		\\
+				\lstinline|&&|						& und		& links		\\
+				\lstinline!||!						& oder		& links		\\
+				\lstinline|= += -= *= /= %= ?:|		& Zuweis.		& \red{rechts}	\\
+				\bottomrule
+			\end{tabular}
+		\end{center}
+		\gray{Oben bindet am stärksten. Unär \& Zuweisung rechts, alle binären sonst links.}
+
+	\subsection{Division \& Modulo (\texttt{int})}
+
+		\texttt{/} rundet Richtung 0, \texttt{\%} hat das Vorzeichen des linken Operanden:\\
+		\begin{tabular}{@{}l l@{}}
+			\lstinline|3 / 5| $\to$ \lstinline|0|	& \lstinline|(-3) / 5| $\to$ \lstinline|0|	\\
+			\lstinline|3 % 5| $\to$ \lstinline|3|	& \lstinline|-3 % 5| $\to$ \lstinline|-3|
+		\end{tabular}\\
+		Mathematisch: $-3 \bmod 5 = 2$. Für $m > 0$: \lstinline|(a % m + m) % m|\\
+		Stets: \lstinline|(a / b) * b + a % b == a|
