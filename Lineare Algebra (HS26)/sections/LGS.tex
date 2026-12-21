@@ -3,13 +3,20 @@
 
 	\subsection{Gauss-Elimination \& LU-Zerlegung}
 
-		Protokollmatrix startet als $I_n$. Schritt $Z_i \leftarrow Z_i - l_{ij} Z_j$ mit $l_{ij} = a_{ij}/a_{jj}$ (Pivot $a_{jj} \neq 0$) $\Rightarrow$ $l_{ij}$ an Stelle $(i,j)$ eintragen (= Negatives des Faktors).
+		Protokollmatrix startet als $I$. Pro Schritt mit Pivotzeile $k$:
+		$Z_i \leftarrow Z_i - l\, Z_k$, \ $l = \frac{\text{Eintrag in } Z_i}{\text{Pivot}}$, $l$ an Stelle $(i,k)$ eintragen
+		(\textbf{Pivotzeile zählt, nicht Pivotspalte!})\par\vspace{2pt}
 
-		{\small\linespread{0.9}\selectfont\[
-			\underbrace{\bm{1 & 1 & 0 \\ 2 & 1 & -1 \\ 3 & -1 & -1}}_{A}
-			= \underbrace{\bm{1 & 0 & 0 \\ \red{2} & 1 & 0 \\ \red{3} & \red{4} & 1}}_{L}
-			\underbrace{\bm{1 & 1 & 0 \\ 0 & -1 & -1 \\ 0 & 0 & 3}}_{U}
-		\]}
+		% Beispiel mit übersprungener Pivotspalte; Schema = [Protokollmatrix | Systemmatrix]
+		{\footnotesize\linespread{0.9}\selectfont\centering
+		\newcommand{\pv}[1]{\blue{\mathbf{#1}}}% Pivot
+		\newcommand{\schema}[1]{\left[\begin{array}{@{}ccc|ccc@{}}#1\end{array}\right]}%
+		$\schema{1&0&0&\pv{1}&2&1\\ 0&1&0&2&4&4\\ 0&0&1&-1&-2&3}
+		\rightarrow
+		\schema{1&0&0&1&2&1\\ \red{2}&1&0&0&0&\pv{2}\\ \red{-1}&0&1&0&0&4}$\par\vspace{2pt}
+		$\rightarrow
+		\schema{1&0&0&1&2&1\\ 2&1&0&0&0&2\\ -1&\red{2}&1&0&0&0} = [L\,|\,U]$ \
+		\parbox{44pt}{\raggedright $l=\frac{4}{2}=\red{2}$\\ $Z_3 - 2 Z_2$\\ $\Rightarrow$ $(3,2)$}\par}
 
 		\begin{kasten}{$A = LU$}
 			$L$ = Protokollmatrix (untere $\triangle$, 1er auf Diag.),
