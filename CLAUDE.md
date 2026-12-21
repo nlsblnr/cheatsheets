@@ -86,6 +86,8 @@ echten `\input` entfernen.
     `\Span`, `\Img`, `\Null`, `\Col`, `\diag`, `\trace{A}`, `\norm{x}`, `\abs{x}`,
     `\pmat{a & b \\ c & d}` (runde Klammern), `\vmat{...}` (Determinante), dazu `\bm{...}` (eckig).
     Achtung: `\pm` ist ± – nicht überschreiben.
+  - Wegen `\linespread{0.5}` kleben Matrixzeilen aneinander: abgesetzte Matrizen in
+    `{\small\linespread{0.9}\selectfont\[ ... \]}` setzen (`\arraystretch` hilft nicht).
 
 ## Bauen
 
