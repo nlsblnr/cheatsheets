@@ -1,0 +1,41 @@
+% !TEX root = ../cheatsheet.tex
+\section{\texttt{int} \& \texttt{unsigned int}}
+
+	\subsection{Gemischte Ausdrücke}
+
+		Operanden verschiedener Typen, z.\,B. \lstinline|17 + 17u|: Resultat ist vom „allgemeineren“ Typ \texttt{unsigned int}, \texttt{int}-Operanden werden nach \texttt{unsigned int} \textbf{konvertiert}.
+
+	\subsection{Konversion \texttt{int} $\to$ \texttt{unsigned int}}
+
+		\begin{center}
+			\setlength{\tabcolsep}{4pt}
+			\begin{tabular}{@{}c c c@{}}
+				\toprule
+				\texttt{int} & Vorzeichen & \texttt{unsigned} \\
+				\midrule
+				$x$ & $\geq 0$ & $x$ \\
+				$x$ & $< 0$ & $x + 2^B$ \\
+				\bottomrule
+			\end{tabular}
+		\end{center}
+
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+				% -2^{B-1} at 0.4, 0 at 1.75, 2^{B-1}-1 at 3.1, 2^B-1 at 4.45
+				\foreach \p in {0.4,1.75,3.1,4.45} \draw (\p,-0.38) -- (\p,0.38);
+				\draw[->, thick] (0.25,0) -- (4.85,0);
+				\filldraw[fill=red!20, draw=red!70!black, line width=0.3pt] (0.4,-0.28) rectangle (3.1,0);
+				\node[red!70!black, font=\scriptsize\ttfamily\bfseries] at (1.75,-0.14) {int};
+				\filldraw[fill=blue!20, draw=blue!70!black, line width=0.3pt] (1.75,0) rectangle (4.45,0.28);
+				\node[blue!70!black, font=\scriptsize\ttfamily\bfseries] at (3.1,0.14) {unsigned int};
+				\node[below] at (0.4,-0.34)  {$-2^{B-1}$};
+				\node[below] at (1.75,-0.34) {$0$};
+				\node[below] at (3.1,-0.34)  {$2^{B-1}-1$};
+				\node[below] at (4.45,-0.34) {$2^B-1$};
+				\draw[->, green!50!black] (0.75,0) -- (0.75,0.6) -- (2.1,0.6) -- (2.1,0.28);
+				\node[above, green!50!black, inner sep=1pt] at (1.43,0.6) {$+2^B$};
+			\end{tikzpicture}
+		\end{center}
+
+		\gray{$B$ = Anzahl Bits, meist $B = 32$.}\\
+		\gray{Bsp.: \lstinline|-1 + 0u| $= 2^{32}-1 = 4294967295$}
