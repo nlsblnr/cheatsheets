@@ -1,0 +1,43 @@
+% !TEX root = ../cheatsheet.tex
+\section{Pictures and Boxes}
+
+	\subsection{Pictures}
+
+		Put your files in \texttt{images/} and include them with \texttt{\textbackslash colpic[0.9]\{name\}}, no extension needed. The number is the fraction of the column width; without it, the picture gets half. These stand-ins come with LaTeX (package \texttt{mwe}), so the template compiles without any files:
+
+		\colpic[1]{example-image-16x9}
+
+		Side by side, in two nested columns:
+
+		\begin{multicols}{2}
+			\colpic[1]{example-image-a}
+			\colpic[1]{example-image-b}
+		\end{multicols}
+
+		\paragraph{Tip} Screenshot the slide and crop it to the part you need: a good diagram beats a paragraph.
+
+	\subsection{Boxes}
+
+		The \texttt{kasten} environment (German for box) holds what you must not miss:
+
+		\begin{kasten}{Integer Division}
+			\texttt{/} rounds towards 0, \texttt{\%} keeps the sign of the left operand:\\
+			\texttt{-7 / 2 == -3}, \ \texttt{-7 \% 2 == -1}
+		\end{kasten}
+
+	\subsection{Drawings}
+
+		TikZ draws small diagrams right in the text. A reference is a second name (an alias) for the same variable:
+
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth]
+				\node[draw, thick, minimum width=14mm, minimum height=7mm] (mem) at (0,0) {\texttt{5}};
+				\node[anchor=east] (x) at (-1.4, 0.4) {\texttt{int x = 5;}};
+				\node[anchor=east, sectionred] (r) at (-1.4,-0.4) {\texttt{int\& r = x;}};
+				\draw[->] (x.east) -- (mem.west);
+				\draw[->, sectionred] (r.east) -- (mem.west);
+				\node[below=1mm of mem, gray, font=\footnotesize] {one \texttt{int} in memory};
+			\end{tikzpicture}
+		\end{center}
+
+		Assigning \texttt{r = 7} sets \texttt{x} to 7 as well.

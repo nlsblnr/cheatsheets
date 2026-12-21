@@ -1,0 +1,167 @@
+% header.tex: the layout. Page, font, columns, lists, heading bars.
+% Loaded first by cheatsheet.tex; your own shortcuts go in newcommands.tex.
+
+\documentclass[	10pt,				% check what your exam allows
+				a4paper,			% or letterpaper
+				landscape
+				]{report}
+
+% ---- Font ------------------------------------------------------------------
+
+% Carlito: a free sans serif with the same metrics as Calibri. Narrow, and
+% still readable when small. T1 and Latin Modern give \texttt a real backslash
+% and hyphenate words with umlauts.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[sfdefault]{carlito}
+
+% ALTERNATIVE FONT 1 (replace the carlito line)
+	% \usepackage{tgtermes}
+
+% ALTERNATIVE FONT 2 (replace the carlito line)
+	% \usepackage{libertine}
+	% \usepackage{libertinust1math}
+
+\usepackage[english]{babel}			% ngerman for German hyphenation
+\usepackage[stretch=25, shrink=25]{microtype}	% aggressive space saving
+\linespread{0.5}					% tight lines; raise it if text starts to collide
+\frenchspacing						% no extra space after full stops
+
+% ---- Page ------------------------------------------------------------------
+
+% 5 mm all round: most printers can't print the outermost ~4 mm. Go tighter
+% only after a test print.
+\usepackage[margin = 0.5cm]{geometry}
+\pagestyle{empty}					% a page number wouldn't fit anyway
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+
+% ---- Columns ---------------------------------------------------------------
+
+\usepackage{multicol}
+\setlength{\columnsep}{7pt}			% standard is about 10pt
+% \setlength{\columnseprule}{0.1pt}	% a thin line between the columns
+
+% ---- Lists -----------------------------------------------------------------
+
+\usepackage{enumitem}
+\setlist{
+	leftmargin	= *,				% bullets flush with the column edge
+	nosep,							% no vertical space between items
+	labelsep	= 2pt,				% little space between bullet and text
+	wide		= 0pt				% wrapped lines go back to the column edge
+}
+\setlist[description]{font=\bfseries\itshape, labelsep=0.2em}
+\setlist[itemize]{labelsep=0.2em}
+
+% ---- Math ------------------------------------------------------------------
+
+\usepackage{amsmath, amssymb, mathtools}
+
+% Math-mode versions of the l, c, r column types: in a {tabular}{R L} every
+% cell is typeset as math without writing $...$ each time.
+\usepackage{array}
+\newcolumntype{L}{>{$}l<{$}}
+\newcolumntype{R}{>{$}r<{$}}
+\newcolumntype{C}{>{$}c<{$}}
+
+% ---- Tables ----------------------------------------------------------------
+
+\usepackage{booktabs}				% \toprule, \midrule, \bottomrule
+\usepackage{tabularx}				% tables as wide as the column
+\usepackage[table]{xcolor}			% [table] enables \rowcolor and \columncolor
+\usepackage[normalem]{ulem}			% \sout{strikethrough}; [normalem] keeps \emph italic
+
+% ---- Pictures and drawings -------------------------------------------------
+
+\usepackage{graphicx}
+\graphicspath{{images/}{./}}		% look in images/ first, then here
+\usepackage{tcolorbox}				% frames for \colpic and the kasten box
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning, decorations.markings}
+% \usepackage{tikz-3dplot}			% for 3D drawings
+
+% ---- Code and pseudocode ---------------------------------------------------
+
+% listings needs no -shell-escape and no Python, unlike minted. Set the
+% language per listing: \begin{lstlisting}[language=Python]
+\usepackage{listings}
+\lstset{
+	basicstyle			= \linespread{1}\footnotesize\ttfamily,	% normal spacing, so the rule on the left is unbroken
+	keywordstyle		= \color{blue!70!black}\bfseries,
+	commentstyle		= \color{gray},
+	stringstyle			= \color{red!60!black},
+	frame				= leftline,
+	framerule			= 0.4pt,
+	rulecolor			= \color{gray},
+	xleftmargin			= 4pt,
+	framexleftmargin	= 4pt,
+	aboveskip			= 2pt,
+	belowskip			= 2pt,
+	columns				= flexible,
+	keepspaces			= true,
+	breaklines			= true,
+	showstringspaces	= false,
+	tabsize				= 2,
+	% listings can't handle UTF-8 by itself; this covers German comments
+	literate			= {ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+						  {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1,
+}
+
+% Pseudocode with vertical lines that show the scope of each block
+\usepackage{algpseudocodex}
+
+% - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+% SECTION HEADER STYLING
+%
+% \section, \subsection and \subsubsection become bars as wide as the column:
+% red, dark gray, light gray. \paragraph is a run-in, underlined heading.
+
+\usepackage[explicit]{titlesec}
+\setcounter{secnumdepth}{0}			% no numbers next to headings
+
+% --- Color Definitions ---
+\definecolor{sectionred}{RGB}{200,0,0}
+\definecolor{subsec-bg}{RGB}{100,100,100}
+\definecolor{subsubsec-bg}{gray}{0.85}
+
+% --- Helper for the colored bars ---
+\newcommand{\tightbox}[2]{%
+	\setlength{\fboxsep}{.5pt}		% padding inside the box
+	% \vphantom{Hg} is as tall as a capital H and as deep as a g,
+	% so all bars have the same height
+	\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vphantom{Hg}#2}}%
+}
+
+% --- Section ---
+\titleformat{\section}
+	{\bfseries\normalsize\color{white}}
+	{}
+	{0pt}
+	{\tightbox{sectionred}{#1}}
+\titlespacing*{\section}{0pt}{2pt}{0.5pt}
+
+% --- Subsection ---
+\titleformat{\subsection}
+	{\bfseries\normalsize\color{white}}
+	{}
+	{0pt}
+	{\tightbox{subsec-bg}{#1}}
+\titlespacing*{\subsection}{0pt}{1pt}{0.5pt}
+
+% --- Subsubsection ---
+\titleformat{\subsubsection}
+	{\bfseries\normalsize\color{black}}
+	{}
+	{0pt}
+	{\tightbox{subsubsec-bg}{#1}}
+\titlespacing*{\subsubsection}{0pt}{1pt}{0.5pt}
+
+% --- Paragraph: no bar, run-in and underlined ---
+\titleformat{\paragraph}[runin]
+	{\bfseries\normalsize\color{black}}
+	{}
+	{0pt}
+	{\underline{#1}}
+\titlespacing*{\paragraph}{0pt}{0.5pt}{2pt}

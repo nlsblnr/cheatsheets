@@ -1,0 +1,25 @@
+% !TEX root = ../cheatsheet.tex
+\section{Squeezing More In}
+
+	\subsection{Already Done for You}
+
+		\begin{itemize}
+			\item a narrow font (Carlito) at 10pt
+			\item tight line spacing (\texttt{\textbackslash linespread})
+			\item \texttt{microtype} stretching and shrinking letters a little
+		\end{itemize}
+		All of it is set in \texttt{src/header.tex}.
+
+	\subsection{When It Still Doesn't Fit}
+
+		\begin{itemize}
+			\item \texttt{\{\textbackslash small ...\}} around a dense part
+			\item six columns: \texttt{multicols*\{6\}}
+			\item \texttt{\textbackslash setlength\{\textbackslash tabcolsep\}\{2pt\}} in tables
+			\item a table or a formula instead of a sentence
+			\item abbreviations: w/, w/o, iff, s.t., $\Rightarrow$
+			\item smaller pictures: \texttt{\textbackslash colpic[0.6]}
+			\item narrower margins than the 5\,mm in \texttt{src/header.tex}, after a test print
+		\end{itemize}
+
+		\paragraph{Check the rules} Many exams prescribe a minimum font size or a handwritten sheet.

@@ -1,0 +1,17 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+build.log
+
+# PDFs are build output, except the compiled example
+*.pdf
+!cheatsheet.pdf
+
+# macOS
+.DS_Store

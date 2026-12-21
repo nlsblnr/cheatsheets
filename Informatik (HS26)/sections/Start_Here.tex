@@ -1,0 +1,26 @@
+% !TEX root = ../cheatsheet.tex
+\section{Start Here}
+
+	This sheet is its own manual: each section shows a feature, and its source in \texttt{sections/} shows how. Read it, then replace it with your own content.
+
+	\subsection{Files}
+
+		\begin{description}
+			\item[cheatsheet.tex] puts the sheet together, one \texttt{\textbackslash input} line per section
+			\item[sections/] the content, one file per topic
+			\item[src/header.tex] the layout: page, font, columns, heading bars
+			\item[src/newcommands.tex] helpers and your shortcuts
+			\item[images/] your pictures
+		\end{description}
+
+	\subsection{Workflow}
+
+		\begin{enumerate}
+			\item Make a file in \texttt{sections/} for each lecture or topic.
+			\item Add a line for it to \texttt{cheatsheet.tex}.
+			\item Reorder the sheet by moving those lines; comment one out to drop a topic.
+		\end{enumerate}
+
+		\paragraph{Tip} The \texttt{\% !TEX root} line at the top of each section lets your editor build the whole sheet from any section.
+
+		\paragraph{Sharing it?} Switch on the \texttt{Disclaimer} cover page in \texttt{cheatsheet.tex}.

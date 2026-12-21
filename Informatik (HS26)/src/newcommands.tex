@@ -1,0 +1,87 @@
+% newcommands.tex: helpers and shortcuts. Add your own at the bottom.
+
+% \colpic[<fraction>]{<file>}: a picture in a thin gray frame, centred.
+% The optional number is the fraction of the column width (default 0.5).
+\newcommand{\colpic}[2][0.5]{
+	\begin{center}
+		\begin{tcolorbox}[
+			standard jigsaw,
+			opacityback=0,
+			left=-2.5pt,
+			right=-2.5pt,
+			top=-2.5pt,
+			bottom=-2.5pt,
+			colframe=gray,
+			sharp corners,
+			nobeforeafter,
+			boxrule=0.1pt,
+		]
+			% \centering instead of a center environment: no vertical gaps
+			\centering
+			\includegraphics[width=#1\textwidth]{#2}
+		\end{tcolorbox}
+	\end{center}
+}
+
+% \begin{kasten}{<title>} ... \end{kasten}: a blue box for the things that matter
+\newenvironment{kasten}[1]{
+	\begin{center}
+		\begin{tcolorbox}[%
+			width=1.00\linewidth,
+			colback=blue!25,
+			colframe=blue!60!black,
+			colbacktitle=blue!25,
+			coltitle=black,
+			nobeforeafter,
+			tcbox raise base,
+			boxrule=0.0pt,
+			sharp corners,
+			boxsep=2pt,
+			left=0pt,
+			right=0pt,
+			top=0pt,
+			bottom=0pt,
+			title=\textbf{#1}
+			]
+	}
+	{
+		\end{tcolorbox}
+	\end{center}
+	}
+
+% (\newcolumn, which ends the current column, comes with multicol itself.)
+
+% \checkbox instead of \item: a list item with an empty box
+\newcommand{\checkbox}{\item[$\square$]}
+
+% ---- Math ------------------------------------------------------------------
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bigO}{\mathcal{O}}
+
+\newcommand{\mat}[1]{\mathbf{#1}}					% \mat{A}: bold matrices and vectors
+\newcommand{\bm}[1]{\begin{bmatrix}#1\end{bmatrix}}	% \bm{a \\ b}: quick vectors and matrices
+\newcommand{\scp}[2]{{\langle\mat{#1},\mat{#2}\rangle}}	% \scp{x}{y}: inner product
+\newcommand{\trace}[1]{\operatorname{tr}{#1}}
+\newcommand{\e}{\mathrm{e}}							% upright e
+\newcommand*\dd{\mathop{}\!\mathrm{d}}				% upright d in integrals: \int f(x) \dd x
+
+% \ceil{x}, \floor{x}; the starred forms grow with their content: \ceil*{\frac{n}{2}}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+% Arrows with less space around them, for chains like a \impl b \impl c
+\newcommand{\impl}{\hspace{-0.4em}\Rightarrow\hspace{-0.55em}}
+\newcommand{\ifff}{\hspace{-0.4em}\Leftrightarrow\hspace{-0.55em}}
+
+% ---- Colours ---------------------------------------------------------------
+
+\newcommand{\gray}[1]{{\color{gray}#1}}
+\newcommand{\red}[1]{{\color{red}#1}}
+\newcommand{\blue}[1]{{\color{blue}#1}}
+
+% ---- Yours -----------------------------------------------------------------
+

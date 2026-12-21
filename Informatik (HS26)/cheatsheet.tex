@@ -1,0 +1,34 @@
+% cheatsheet.tex: puts the sheet together.
+%
+%   src/header.tex       the layout: page, font, columns, heading bars
+%   src/newcommands.tex  helpers (\colpic, kasten) and your shortcuts
+%   sections/*.tex       the content, one file per topic
+%   images/              your pictures
+%
+% Build with  latexmk -pdf cheatsheet.tex  or Overleaf's Recompile button.
+
+% PREAMBLE
+	\input{src/header.tex}
+	\input{src/newcommands.tex}
+
+\begin{document}
+
+% \input{sections/Disclaimer.tex}		% a cover page, for sheets you share
+
+\begin{multicols*}{5}
+
+	% One line per topic: reorder the lines to reorder the sheet,
+	% comment one out to leave that topic out for now.
+
+	\input{sections/Start_Here.tex}
+	\input{sections/Headings_and_Lists.tex}
+	\input{sections/Math.tex}
+	\input{sections/Tables.tex}
+	\input{sections/Pictures_and_Boxes.tex}
+	\input{sections/Code_and_Pseudocode.tex}
+	\input{sections/Squeezing_More_In.tex}
+	\input{sections/Writing_a_Good_Cheat_Sheet.tex}
+
+\end{multicols*}
+
+\end{document}
