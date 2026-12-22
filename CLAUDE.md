@@ -51,6 +51,9 @@ echten `\input` entfernen.
   `\paragraph{Begriff}` (run-in, unterstrichen).
 - Bild: `\colpic[0.9]{datei}` (Anteil der Spaltenbreite, Default 0.5, Endung weglassen).
 - Box für Wichtiges: `\begin{kasten}{Titel} ... \end{kasten}`.
+- Rote Warnbox (nur Informatik): `\begin{warnung}{Achtung ...!} ... \end{warnung}`.
+- Allgemeine Syntax mit kursiven Platzhaltern (nur Informatik): `\begin{lstlisting}[escapechar=@]` und
+  `@\ph{condition}@` (Muster: `sections/Kontrollstrukturen.tex`).
 - Code: `\begin{lstlisting} ... \end{lstlisting}` (C++), inline `\lstinline|...|`.
   Umlaute in Code sind via `literate` abgedeckt.
 - Pseudocode: `\begin{algorithmic}[1] \State ... \For{} \EndFor \end{algorithmic}` (algpseudocodex).
