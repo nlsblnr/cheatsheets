@@ -29,6 +29,8 @@ Lineare Algebra, Abweichungen stehen im jeweiligen Abschnitt).
   in `lstlisting` ist deshalb C++.
 - Inhalt auf Deutsch (babel `ngerman`, Schweizer Schreibweise: „ss“ statt „ß“), Fachbegriffe gern
   englisch wie in der Vorlesung.
+  Wegen `ngerman` ist `"` im Fliesstext aktiv (Fehler!): `\textquotedbl{}` schreiben, z. B.
+  `\texttt{\textquotedbl{}x.h\textquotedbl{}}`. In `lstlisting`/`\lstinline` geht `"` normal.
 - Zulässige Mindestschriftgrösse/sonstige Regeln sind nicht bekannt – Vorlage nutzt 10pt, 5 Spalten,
   A4 quer. Nicht ohne Rückfrage verkleinern.
 
