@@ -1,0 +1,34 @@
+% !TEX root = ../cheatsheet.tex
+\section{Header \& Module}
+
+		\begin{center}
+			\begin{tikzpicture}[>=Stealth, font=\scriptsize,
+					file/.style={draw, thick, rounded corners=1pt, align=center, inner sep=2pt, minimum width=22mm},
+					inc/.style={->, thick, green!45!black}]
+				\node[file, draw=blue!70!black, fill=blue!10, minimum width=40mm] (h) at (2.6,0)
+					{\footnotesize\ttfamily\bfseries header.h\\
+					 \texttt{\#pragma once}, Deklarationen,\\ \texttt{struct}s, Konstanten};
+				\node[file, fill=gray!15] (c) at (1.3,-1.45)
+					{\footnotesize\ttfamily\bfseries helpers.cpp\\ Definitionen};
+				\node[file, fill=gray!15] (m) at (3.9,-1.45)
+					{\footnotesize\ttfamily\bfseries main.cpp\\ \texttt{main()}};
+				\draw[inc] (c.north) -- (c.north |- h.south);
+				\draw[inc] (m.north) -- (m.north |- h.south);
+				\node[green!45!black, font=\scriptsize\ttfamily, fill=white, inner sep=1pt] at (2.6,-0.82) {\#include \textquotedbl{}header.h\textquotedbl{}};
+			\end{tikzpicture}
+		\end{center}
+
+		{\raggedright
+		\gray{+ je Datei die Standard-Header, die sie selbst braucht}
+		\begin{itemize}
+			\item \texttt{\#include} nur \textbf{.h}, nie \texttt{.cpp}
+			\item eigene \texttt{\textquotedbl{}x.h\textquotedbl{}}, Standard \texttt{<x>}
+			\item kompilieren: alle \textbf{.cpp}, keine \texttt{.h}
+		\end{itemize}
+\begin{lstlisting}[language=bash]
+g++ main.cpp helpers.cpp -o prog
+\end{lstlisting}
+		\begin{itemize}
+			\item pro Modul ein Paar \texttt{x.h}/\texttt{x.cpp}; \texttt{main.cpp} bindet jeden benötigten Header einzeln ein
+		\end{itemize}
+		\par}
