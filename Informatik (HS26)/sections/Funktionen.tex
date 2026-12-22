@@ -1,0 +1,55 @@
+% !TEX root = ../cheatsheet.tex
+\section{Funktionen}
+
+	\subsection{Definition}
+\begin{lstlisting}[escapechar=@]
+@\ph{T}@ @\ph{fname}@ (@\ph{T1 pname1}@, @\ph{T2 pname2}@, ...)
+  @\ph{block}@
+\end{lstlisting}
+
+	\subsection{PRE- und POST-Bedingungen}
+
+		\paragraph{PRE} was beim Aufruf gelten muss (Argumente).
+		\paragraph{POST} was danach gilt (Rückgabewert, Effekte).
+\begin{lstlisting}
+// PRE:  e >= 0 || b != 0.0
+// POST: return value is b^e
+double pow(double b, int e) {
+  assert(e >= 0 || b != 0.0);
+  double result = 1.0;
+  if (e < 0) {
+    b = 1.0 / b; e = -e;
+  }
+  for (int i = 0; i < e; ++i)
+    result *= b;
+  return result;
+}
+\end{lstlisting}
+
+	\subsection{Assertions}
+
+		\lstinline|#include <cassert>|, dann \lstinline|assert(|\ph{expr}\lstinline|);|\\
+		Ist \ph{expr} \texttt{false}: Programm bricht mit Fehlermeldung ab. Typisch: PRE am Anfang der Funktion prüfen.
+
+	\subsection{Forward Declaration \& Scope}
+
+		\begin{center}
+			\begin{tikzpicture}[font=\footnotesize\ttfamily, >=Stealth,
+					line/.style={anchor=base west, inner sep=0pt}]
+				\newcommand{\kw}[1]{\textcolor{blue!70!black}{\textbf{#1}}}
+				\newcommand{\cm}[1]{\textcolor{gray}{#1}}
+				\node[line] at (0.95, 0.00) {\kw{int} g(...); \cm{// Deklaration}};
+				\node[line] at (0.95,-0.55) {\kw{int} f(...) \{ \cm{// f ab hier}};
+				\node[line] at (0.95,-0.90) {\ \ g(...); \cm{// ok}};
+				\node[line] at (0.95,-1.25) {\}};
+				\node[line] at (0.95,-1.70) {\kw{int} g(...) \{};
+				\node[line] at (0.95,-2.05) {\ \ f(...); \cm{// ok}};
+				\node[line] at (0.95,-2.40) {\}};
+				\draw[->, thick, blue!70!black] (0.35, 0.20) -- (0.35,-2.75);
+				\node[rotate=90, anchor=south, blue!70!black, font=\scriptsize\sffamily, inner sep=1pt] at (0.35,-1.3) {Scope g};
+				\draw[->, thick, red!80!black] (0.75,-0.35) -- (0.75,-2.75);
+				\node[rotate=90, anchor=south, red!80!black, font=\scriptsize\sffamily, inner sep=1pt] at (0.75,-1.6) {Scope f};
+			\end{tikzpicture}
+		\end{center}
+
+		\gray{Scope einer Funktion: ab ihrer (ersten) Deklaration bis Dateiende. Aufruf nur im Scope möglich.}
