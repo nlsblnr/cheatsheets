@@ -85,3 +85,32 @@
 
 % ---- Yours -----------------------------------------------------------------
 
+
+% \begin{warnung}{<title>} ... \end{warnung}: eye-catching red warning box
+\newenvironment{warnung}[1]{
+	\begin{center}
+		\begin{tcolorbox}[%
+			width=1.00\linewidth,
+			colback=red!12,
+			colframe=red!75!black,
+			colbacktitle=red!75!black,
+			coltitle=white,
+			nobeforeafter,
+			boxrule=0.8pt,
+			sharp corners,
+			boxsep=2pt,
+			left=0pt,
+			right=0pt,
+			top=0pt,
+			bottom=0pt,
+			title={\textbf{$\triangle$\,#1}}
+			]
+	}
+	{
+		\end{tcolorbox}
+	\end{center}
+	}
+
+% \ph{text}: italic placeholder in general syntax, e.g. inside
+% \begin{lstlisting}[escapechar=@] while (@\ph{condition}@) \end{lstlisting}
+\newcommand{\ph}[1]{\textit{\normalfont\itshape #1}}

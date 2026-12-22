@@ -1,0 +1,56 @@
+% !TEX root = ../cheatsheet.tex
+\section{Kontrollstrukturen}
+
+	\gray{\ph{statement} kann auch ein Block \texttt{\{ ... \}} sein.}
+
+	\subsection{if-else}
+\begin{lstlisting}[escapechar=@]
+if (@\ph{condition}@)
+  @\ph{statement1}@
+else            // optional
+  @\ph{statement2}@
+\end{lstlisting}
+
+	\subsection{for}
+\begin{lstlisting}[escapechar=@]
+for (@\ph{init-statement}@ @\ph{condition}@; @\ph{expression}@)
+  @\ph{statement}@
+\end{lstlisting}
+	\gray{\ph{init-statement} endet selbst mit \texttt{;}, z.\,B. \lstinline|int i = 0;|}
+
+	\subsection{while}
+\begin{lstlisting}[escapechar=@]
+while (@\ph{condition}@)
+  @\ph{statement}@
+\end{lstlisting}
+
+	\subsection{do-while}
+\begin{lstlisting}[escapechar=@]
+do
+  @\ph{statement}@
+while (@\ph{condition}@);
+\end{lstlisting}
+	\gray{\ph{statement} wird mind. einmal ausgeführt.}
+
+	\subsection{switch}
+\begin{lstlisting}[escapechar=@]
+switch (@\ph{expression}@) {
+  case @\ph{constant1}@: @\ph{statements}@ break;
+  case @\ph{constant2}@: @\ph{statements}@ break;
+  default: @\ph{statements}@   // optional
+}
+\end{lstlisting}
+	\gray{Ohne \texttt{break} läuft es in den nächsten \texttt{case} weiter (fall-through).}
+
+	\begin{warnung}{Achtung Shadowing und Visibility!}
+\begin{lstlisting}
+int x = 1;
+{
+  int x = 2;  // verdeckt x
+  int y = 3;
+  std::cout << x; // 2
+}
+std::cout << x;   // 1
+std::cout << y;   // Fehler!
+\end{lstlisting}
+	\end{warnung}
