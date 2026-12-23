@@ -22,3 +22,27 @@
 		$(AB)\T=B\T A\T$\s $(AB)\Hm=B\Hm A\Hm$\s $(ABC)\T=C\T B\T A\T$\par
 		\underline{\textbf{Inverse}} ($A,B$ invertierbar)\s
 		$(AB)\inv=B\inv A\inv$\s $(A\T)\inv=(A\inv)\T$\par}
+
+	\subsection{Orthogonale Matrizen}
+
+		$A \in \R^{n\times n}$ orthogonal $:\Leftrightarrow$ \fbox{$A\T A = I$} $\Leftrightarrow$
+		Spalten paarweise orthogonal \& normiert (Länge 1).
+		Abbildung $x \mapsto Ax$ \textbf{erhält Längen \& Winkel}.\par
+		$A, B$ orthogonal $\Rightarrow$ \ $A\inv = A\T$; \ $A\inv$ und $AB$ orthogonal.
+
+		\subsubsection{Givens-Rotation (Drehung)}
+		Dreht um $\phi$ \red{\textbf{im UHRZEIGERSINN}} $\circlearrowright$, \ $G(\phi) = D(-\phi)$:
+		{\small\linespread{0.9}\selectfont\[
+			G(\phi) = \bm{\cos\phi & \sin\phi \\ \red{\mathbf{-}}\sin\phi & \cos\phi}
+		\]}%
+		\par\textbf{In $i$-$j$-Ebene} ($i<j$): $I$ nehmen, nur Zeilen/Spalten $i,j$ ändern:
+		$g_{ii}=g_{jj}=\cos\phi$, $g_{ij}=\sin\phi$, $g_{ji}=-\sin\phi$.
+		Bsp. $n=4$, $i=2$, $j=4$:
+		{\small\linespread{0.9}\selectfont\[
+			\bm{1 & 0 & 0 & 0 \\ 0 & \blue{\cos\phi} & 0 & \blue{\sin\phi} \\
+				0 & 0 & 1 & 0 \\ 0 & \blue{-\sin\phi} & 0 & \blue{\cos\phi}}
+		\]}%
+
+		\subsubsection{Householder-Matrix (Spiegelung)}
+		\fbox{$Q = I - 2uu\T$} \ spiegelt an Ebene mit Normalenvektor $u$.
+		\textbf{$\norm{u} = 1$ nötig}, sonst $u$ durch $\frac{u}{\norm{u}}$ ersetzen.
