@@ -45,4 +45,6 @@
 
 		\subsubsection{Householder-Matrix (Spiegelung)}
 		\fbox{$Q = I - 2uu\T$} \ spiegelt an Ebene mit Normalenvektor $u$.
-		\textbf{$\norm{u} = 1$ nötig}, sonst $u$ durch $\frac{u}{\norm{u}}$ ersetzen.
+		\par\vspace{1pt}{\setlength{\fboxsep}{2pt}\setlength{\fboxrule}{1pt}%
+		\fcolorbox{red!80!black}{red!12}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering
+			\red{\textbf{ACHTUNG:} $\boldsymbol{\norm{u} = 1}$ \textbf{nötig!}}\\ sonst normieren: $u \rightarrow \frac{u}{\norm{u}}$}}}
