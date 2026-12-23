@@ -1,6 +1,17 @@
 % !TEX root = ../cheatsheet.tex
 \section{Lineare Gleichungssysteme}
 
+	% Warnung, bewusst gross
+	\begin{tcolorbox}[colback=red!12, colframe=red!80!black, boxrule=1pt, sharp corners, boxsep=2pt,
+		left=0pt, right=0pt, top=1pt, bottom=1pt, before skip=2pt, after skip=2pt]
+		\centering\linespread{0.9}\large\selectfont
+		\red{\textbf{ACHTUNG: Gauss $\neq$ Gauss-Jordan!}}\par
+		\raggedright\normalsize
+		\textbf{Gauss-Elimination:} Matrix $\rightarrow$ \textbf{ZSF}\par
+		\textbf{Gauss-Jordan:} berechnet \textbf{Inverse} $A\inv$,
+		$[A\,|\,I] \rightarrow [I\,|\,A\inv]$
+	\end{tcolorbox}
+
 	\subsection{Gauss-Elimination \& LU-Zerlegung}
 
 		Protokollmatrix startet als $I$. Pro Schritt mit Pivotzeile $k$:
@@ -24,3 +35,11 @@
 			$Ax=b$: \textbf{1.} $Ly=b$ vorwärts, \textbf{2.} $Ux=y$ rückwärts einsetzen.
 			$y$ = mitgeführte rechte Seite.
 		\end{kasten}
+
+		\paragraph{Zeilenvertauschung} $\Rightarrow$ \fbox{$PA = LU$}, \
+		$P$ = $I$ mit denselben Vertauschungen. Bereits notierte $l$ in $L$ mitvertauschen!
+		Lösen: $Ly = Pb$, $Ux = y$. Bsp. $Z_2 \leftrightarrow Z_3$:
+		{\small\linespread{0.9}\selectfont\[
+			\underbrace{\bm{1 & 0 & 0 \\ 0 & 0 & \red{1} \\ 0 & \red{1} & 0}}_{P}
+			\bm{1 & 2 & 1 \\ 0 & 0 & 4 \\ 0 & 3 & 5} = \bm{1 & 2 & 1 \\ 0 & 3 & 5 \\ 0 & 0 & 4}
+		\]}
