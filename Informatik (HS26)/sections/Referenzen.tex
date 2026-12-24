@@ -16,7 +16,7 @@ int& foo(int i) {
 }
 int k = 3;
 int& j = foo(k); // Zombie
-std::cout << j;  // UB!
+std::cout << j;  // undefiniert!
 \end{lstlisting}
 		\textbf{Reference Guideline:} Das referenzierte Objekt muss mindestens so lange leben wie die Referenz selbst.
 	\end{warnung}
