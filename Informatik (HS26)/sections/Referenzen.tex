@@ -1,0 +1,34 @@
+% !TEX root = ../cheatsheet.tex
+\section{Referenzen}
+
+	\subsection{Return by Reference}
+\begin{lstlisting}
+int& first(std::vector<int>& v) {
+  return v[0];  // lebt weiter
+}
+first(v) = 7;   // ändert v[0]
+\end{lstlisting}
+
+	\begin{warnung}{Achtung Zombie-Referenzen!}
+\begin{lstlisting}
+int& foo(int i) {
+  return i;  // i stirbt!
+}
+int k = 3;
+int& j = foo(k); // Zombie
+std::cout << j;  // UB!
+\end{lstlisting}
+		\textbf{Reference Guideline:} Das referenzierte Objekt muss mindestens so lange leben wie die Referenz selbst.
+	\end{warnung}
+
+	\subsection{Const References}
+
+		Parameter als \lstinline|const T&|, wenn
+		\begin{itemize}
+			\item das übergebene Objekt \lstinline|const| ist \gray{(an \lstinline|T&| geht es nicht: Compilerfehler)}
+			\item es in der Funktion nicht verändert werden darf
+		\end{itemize}
+\begin{lstlisting}
+void f(const std::vector<int>& v);
+\end{lstlisting}
+		\gray{Wie by value unveränderbar, aber ohne Kopie.}
