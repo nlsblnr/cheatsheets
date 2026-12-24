@@ -1,0 +1,55 @@
+% !TEX root = ../cheatsheet.tex
+\section{Vektoren \texttt{std::vector<T>}}
+
+	\gray{\lstinline|#include <vector>|}
+
+	\subsection{Initialisierung}
+\begin{lstlisting}[basicstyle=\linespread{1}\scriptsize\ttfamily]
+std::vector<T> v = std::vector<T>(n);
+\end{lstlisting}
+		\gray{$n$ Elemente mit Default-Wert (\texttt{0} bei Zahlen)}
+\begin{lstlisting}[basicstyle=\linespread{1}\scriptsize\ttfamily]
+std::vector<T> v = std::vector<T>(n, x);
+\end{lstlisting}
+		\gray{$n$ Elemente, alle $= x$}
+\begin{lstlisting}[basicstyle=\linespread{1}\scriptsize\ttfamily]
+std::vector<T> v = {x1, x2, x3};
+\end{lstlisting}
+		\gray{direkt mit Werteliste}
+\begin{lstlisting}[basicstyle=\linespread{1}\scriptsize\ttfamily]
+std::vector<T> v;
+\end{lstlisting}
+		\gray{deklariert \emph{und} initialisiert leeren Vektor}
+
+	\subsection{Member Functions}
+
+		\begin{center}
+			\setlength{\tabcolsep}{2pt}
+			\newcommand{\ja}{\textcolor{green!50!black}{$\checkmark$}}
+			\newcommand{\nein}{\textcolor{red}{\textbf{$\times$}}}
+			\begin{tabular}{@{}l l c c@{}}
+				\toprule
+				\rowcolor{subsubsec-bg} \textbf{v.\,\ldots} & & \textbf{list} & \textbf{set} \\
+				\midrule
+				\lstinline|size()|			& Anzahl			& \ja	& \ja	\\
+				\lstinline|empty()|			& leer?				& \ja	& \ja	\\
+				\lstinline|begin()|, \lstinline|end()|	& Iteratoren	& \ja	& \ja	\\
+				\lstinline|clear()|			& alle löschen		& \ja	& \ja	\\
+				\lstinline|erase(it)|		& löschen bei \texttt{it}	& \ja	& \ja	\\
+				\midrule
+				\rowcolor{red!10}\lstinline|v[i]|			& Zugriff			& \nein	& \nein	\\
+				\rowcolor{red!10}\lstinline|at(i)|			& Zugriff + Check	& \nein	& \nein	\\
+				\rowcolor{red!10}\lstinline|push_back(x)|	& hinten anfügen	& \ja	& \nein	\\
+				\rowcolor{red!10}\lstinline|pop_back()|		& letztes löschen	& \ja	& \nein	\\
+				\rowcolor{red!10}\lstinline|front()|, \lstinline|back()|	& erstes/letztes	& \ja	& \nein	\\
+				\bottomrule
+			\end{tabular}
+		\end{center}
+		\gray{Rot: \textbf{nicht} für alle Container. \texttt{set}: einfügen mit \lstinline|s.insert(x)|.}
+
+	\begin{warnung}{Achtung: \texttt{v.size()} ist unsigned!}
+		Statt \lstinline|i < v.size()|:\\
+		\lstinline|i < std::ssize(v)| \gray{(C++20)}\\
+		\lstinline|i < int(v.size())| \gray{(sonst)}\\
+		\lstinline|v.size() - 1| bei leerem \texttt{v}: riesige Zahl statt $-1$!
+	\end{warnung}
