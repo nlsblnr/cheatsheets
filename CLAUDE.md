@@ -83,13 +83,13 @@ echten `\input` entfernen.
   1,5 Seiten dem User Bescheid geben und Kürzungen vorschlagen.
 - Gleiches Layout wie Informatik (10pt, 5 Spalten, A4 quer, Carlito); nicht ohne Rückfrage ändern.
 - Inhalt auf Deutsch (Schweizer Schreibweise), Fachbegriffe/Notation wie in der Vorlesung – Notation
-  (z. B. `N(A)`/`ker A`, `C(A)`/`im A`, Zeilen- vs. Spaltenvektoren) beim User erfragen, wenn unklar.
+  (Vorlesung: `Bild A`, `Kern A`, Matrizen $n \times k$) beim User erfragen, wenn unklar.
 - Unterschiede zur Informatik-Vorlage:
   - kein `listings` (kein Code); `algpseudocodex` ist noch da (z. B. für Gauss-Elimination).
   - kleinere Abstände um abgesetzte Formeln (`\abovedisplayskip` usw. in `src/header.tex`) und
     `\arraycolsep` 2pt (schmalere Matrizen).
   - Lin-Alg-Shortcuts in `src/newcommands.tex`: `\C`, `A\T` (transponiert), `A\Hm` (konj. transponiert, `\H` ist ein Akzent), `A\inv`, `\rank`,
-    `\Span`, `\Img`, `\Null`, `\Col`, `\diag`, `\trace{A}`, `\norm{x}`, `\abs{x}`,
+    `\Span`, `\Bild A`, `\Kern A` (Notation der Vorlesung, nicht `\Img`/`\Null`/`\Col`), `\diag`, `\trace{A}`, `\norm{x}`, `\abs{x}`,
     `\pmat{a & b \\ c & d}` (runde Klammern), `\vmat{...}` (Determinante), dazu `\bm{...}` (eckig).
     Achtung: `\pm` ist ± – nicht überschreiben.
   - Wegen `\linespread{0.5}` kleben Matrixzeilen aneinander: abgesetzte Matrizen in

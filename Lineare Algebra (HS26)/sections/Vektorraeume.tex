@@ -21,3 +21,28 @@
 			Bsp.: $\{e_1,e_2,e_3\}$ ist \textbf{kein} EZS der $x$-$y$-Ebene, denn
 			$\Span\{e_1,e_2,e_3\} = \R^3$ (eine Dimension zu viel).
 		\end{warnung}
+
+	\subsection{Bild, Kern \& Rang}
+
+		\paragraph{Basis von $\Bild A$ via LU} Pivotspalten von $U$ $\widehat{=}$ linear unabhängige Spalten von $A$
+		(gleiche Spaltennummern).
+		\begin{warnung}{Spalten von $A$, NICHT $U$!}
+			$\Bild A$ wird von den Spalten von \textbf{$\boldsymbol{A}$} erzeugt. $U$ sagt nur, \textbf{welche}.\par
+			% dasselbe A = LU wie im Beispiel in LGS.tex
+			{\small\linespread{0.9}\selectfont\centering
+			$U = \bm{\blue{\mathbf{1}} & 2 & 1 \\ 0 & 0 & \blue{\mathbf{2}} \\ 0 & 0 & 0}
+			\Rightarrow A = \bm{\red{1} & 2 & \red{1} \\ \red{2} & 4 & \red{4} \\ \red{-1} & -2 & \red{3}}$\par}
+			$\Rightarrow$ Spalten 1, 3 von $A$ = Basis von $\Bild A$
+		\end{warnung}
+
+		\subsubsection{Fundamentalsatz der linearen Algebra}
+		$A$: $n \times k$, \ $\rank A = \rank A\T = r$\par\vspace{1pt}
+		{\linespread{0.9}\selectfont\setlength{\tabcolsep}{3pt}\centering
+		\begin{tabular}{@{}LLL@{\ \ }l@{}}
+			\toprule
+			\text{Raum} & \text{in} & \dim & \\ \midrule
+			\Bild A & \R^n & r & \multirow{2}{*}{$\perp$, $\sum \dim = n$} \\
+			\Kern A\T & \R^n & n-r & \\ \midrule
+			\Bild A\T & \R^k & r & \multirow{2}{*}{$\perp$, $\sum \dim = k$} \\
+			\Kern A & \R^k & k-r & \\ \bottomrule
+		\end{tabular}\par}
