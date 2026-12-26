@@ -1,0 +1,28 @@
+% !TEX root = ../cheatsheet.tex
+\section{Vektorräume}
+
+	\subsection{Vektorraum (VR) $V$ über $\R$}
+
+		Menge mit $+$ und $\cdot$, s.\,d. für alle $a,b,c \in V$, $\alpha,\beta \in \R$:
+		% Axiome als Fliesstext ohne Umbrüche in Formeln (wie Rechenregeln in Matrizen.tex)
+		{\small\linespread{0.8}\selectfont\raggedright\thickmuskip=3mu\medmuskip=2mu\binoppenalty=10000\relpenalty=10000
+		\def\s{\hspace{7pt plus 3pt}}\par
+		\underline{\textbf{Abgeschlossen}}\s $a+b \in V$\s $\alpha a \in V$\par
+		\underline{\textbf{Addition}}\s $a+b=b+a$\s $(a+b)+c=a+(b+c)$\s
+		\mbox{$\exists\, 0 \in V$: $a+0=a$}\s \mbox{$\exists\, {-a} \in V$: $a+(-a)=0$}\par
+		\underline{\textbf{Skalarmult.}}\s $\alpha(\beta a)=(\alpha\beta)a$\s $1 \cdot a=a$\s
+		$(\alpha+\beta)a=\alpha a+\beta a$\s $\alpha(a+b)=\alpha a+\alpha b$\par}
+
+	\subsection{Unterraum (UR) $U \subseteq V$}
+
+		{\raggedright $U \neq \emptyset$ ($0 \in U$) und \textbf{abgeschlossen}: $\forall\, a,b \in U$, \mbox{$\alpha \in \R$}:
+		\mbox{\textbf{1.} $a+b \in U$} \ \mbox{\textbf{2.} $\alpha a \in U$}\par}
+
+	\subsection{Erzeugendensystem (EZS)}
+
+		\begin{warnung}{$\Span$ muss genau $U$ sein!}
+			$\{v_1,\dots,v_k\}$ EZS von $U$ $\Leftrightarrow$ \mbox{$\Span\{v_1,\dots,v_k\} \boldsymbol{=} U$}
+			(nicht nur $\supseteq$).\par
+			Bsp.: $\{e_1,e_2,e_3\}$ ist \textbf{kein} EZS der $x$-$y$-Ebene, denn
+			$\Span\{e_1,e_2,e_3\} = \R^3$ (eine Dimension zu viel).
+		\end{warnung}
