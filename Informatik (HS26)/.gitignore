@@ -7,6 +7,8 @@
 *.fdb_latexmk
 *.synctex.gz
 *.xdv
+*.dvi
+*.synctex(busy)
 build.log
 
 # PDFs are build output, except the compiled sheet

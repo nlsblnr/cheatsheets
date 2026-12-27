@@ -40,3 +40,12 @@
 	Ziffer$\to$Zahl: \lstinline|c - '0'|\\
 	\lstinline|char(65)|${}=$\lstinline|'A'|, \lstinline|int('A')|${}=65$
 	\par}
+
+	\begin{warnung}{Achtung: \texttt{char + int} ist ein \texttt{int}!}
+\begin{lstlisting}
+char c = 'a' + 1;
+std::cout << c;        // b
+std::cout << 'a' + 1;  // 98
+\end{lstlisting}
+		{\raggedright Resultat ist \texttt{int}; erst als \texttt{char} gespeichert (oder \lstinline|char('a' + 1)|) wieder ein \texttt{char}.\par}
+	\end{warnung}
