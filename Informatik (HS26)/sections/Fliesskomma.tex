@@ -1,0 +1,144 @@
+% !TEX root = ../cheatsheet.tex
+\section{Fliesskommazahlen}
+{\raggedright % whole section ragged right
+
+	\subsection{Zahlensystem $F(\beta, p, e_{\min}, e_{\max})$}
+
+		$\beta \geq 2$ Basis, $p \geq 1$ Präzision (Anzahl Stellen), $e_{\min}$/$e_{\max}$ kleinster/grösster Exponent. Enthält die Zahlen
+		\[ \pm \sum_{i=0}^{p-1} d_i \beta^{-i} \cdot \beta^e = \pm\, d_0.d_1 \dots d_{p-1} \cdot \beta^e \]
+		mit $d_i \in \{0, \dots, \beta-1\}$, $e \in \{e_{\min}, \dots, e_{\max}\}$.\\
+		\gray{Bsp. $F(10,3,-1,1)$: $1.2 = 1.20 \cdot 10^0 = 0.12 \cdot 10^1$ \ (nicht eindeutig)}
+
+	\subsection{Normalisiert $F^*(\beta, p, e_{\min}, e_{\max})$}
+
+		\[ \pm\, d_0.d_1 \dots d_{p-1} \cdot \beta^e, \qquad \red{d_0 \neq 0} \]
+		Darstellung eindeutig; die $0$ ist nicht in $F^*$.\\
+		\gray{Bsp. $F^*(10,3,-1,1)$: $1.2 = 1.20 \cdot 10^0$ \ ($0.12 \cdot 10^1$ nicht erlaubt)}
+
+	\subsection{Verteilung in $F^*(2, 3, -2, 2)$}
+
+		\begin{center}
+			\setlength{\tabcolsep}{2.5pt}
+			\begin{tabular}{@{}L|R R R R R@{}}
+				d_0.d_1d_2 & e{=}{-2} & -1 & 0 & 1 & 2 \\
+				\hline
+				1.00_2 & 0.25   & 0.5   & 1    & 2   & 4 \\
+				1.01_2 & 0.3125 & 0.625 & 1.25 & 2.5 & 5 \\
+				1.10_2 & 0.375  & 0.75  & 1.5  & 3   & 6 \\
+				1.11_2 & 0.4375 & 0.875 & 1.75 & 3.5 & 7 \\
+			\end{tabular}
+		\end{center}
+
+		\begin{center}
+			\begin{tikzpicture}[x=0.58cm, >=Stealth, font=\scriptsize]
+				\draw[red!70!black, thick] (-0.4,0) -- (8.4,0);
+				\foreach \v in {0,8} {
+					\draw[red!70!black] (\v,-0.1) -- (\v,0.1);
+					\node[red!70!black, above] at (\v,0.08) {$\v$};
+				}
+				\foreach \m in {1,1.25,1.5,1.75}
+					\foreach \s in {0.25,0.5,1,2,4}
+						\draw (\m*\s,-0.08) -- (\m*\s,0.08);
+				\draw[->] (0.25,-0.55) -- (0.25,-0.15);
+				\node[below, inner sep=1pt] at (0.6,-0.55) {$1.00 \cdot 2^{-2} = \frac14$};
+				\draw[->] (7,-0.55) -- (7,-0.15);
+				\node[below, inner sep=1pt] at (7,-0.55) {$1.11 \cdot 2^{2} = 7$};
+			\end{tikzpicture}
+		\end{center}
+		\gray{Positive Zahlen: nahe bei 0 dicht, gegen aussen grössere Lücken.}
+
+	\subsection{Rechnen (Addition)}
+
+		\begin{algorithmic}[1]
+			\State eine Zahl denormalisieren (egal welche), bis beide den gleichen Exponenten haben
+			\State Mantissen addieren (Exponent ignorieren)
+			\State renormalisieren
+			\State auf $p$ signifikante Stellen runden (falls nötig)
+		\end{algorithmic}
+		\gray{Bsp. $F^*(2,4,-2,2)$:}\\
+		\begin{tabular}{@{}R L@{}}
+					& 1.001 \cdot 2^{-1} + 1.111 \cdot 2^{-2}	\\
+			=		& 1.001 \cdot 2^{-1} + 0.1111 \cdot 2^{-1}	\\
+			=		& 10.0001 \cdot 2^{-1} = 1.00001 \cdot 2^{0}	\\
+			\approx	& 1.000 \cdot 2^{0}
+		\end{tabular}
+
+	\subsection{IEEE-Standard 754}
+
+		\begin{center}
+			\begin{tikzpicture}[x=0.155cm, y=0.3cm, font=\scriptsize]
+				\fill[red!25]    (0,0) rectangle (1,1);
+				\fill[yellow!45] (1,0) rectangle (9,1);
+				\fill[blue!20]   (9,0) rectangle (32,1);
+				\foreach \i in {0,...,32} \draw[gray, line width=0.2pt] (\i,0) -- (\i,1);
+				\draw (0,0) rectangle (32,1);
+				\node[below] at (0.5,0)  {$\pm$};
+				\node[below, yellow!40!black] at (5,0)  {Exponent};
+				\node[below, blue!70!black]   at (20.5,0) {Mantisse};
+				\node[above, gray] at (0.5,1) {31};
+				\node[above, gray] at (31.5,1) {0};
+			\end{tikzpicture}
+		\end{center}
+
+		\begin{center}
+			\setlength{\tabcolsep}{3pt}
+			\begin{tabular}{@{}l r r r r@{}}
+				\toprule
+				& Bits & $\pm$ & Exp. & Mant. \\
+				\midrule
+				\texttt{float}	& 32 & 1 & 8	& 23 \\
+				\texttt{double}	& 64 & 1 & 11	& 52 \\
+				\bottomrule
+			\end{tabular}
+		\end{center}
+		\texttt{float} $= F^*(2, 24, -126, 127)$ \gray{(254 Exp.)}\\
+		\texttt{double} $= F^*(2, 53, -1022, 1023)$ \gray{(2046 Exp.)}\\
+		{Führendes Mantissen-Bit ist immer 1 $\Rightarrow$ nicht gespeichert (daher $p = 23{+}1$ bzw. $52{+}1$).\\
+		Exponent nur 0en/nur 1en: Spezialwerte ($0$, $\infty$, \ldots).\\
+		Jede Operation: exaktes Resultat, dann auf nächste darstellbare Zahl runden.
+		\par}
+
+	\subsection{Konversion Basis 10 $\to$ Basis 2}
+
+		\begin{center}
+			\setlength{\tabcolsep}{4pt}
+			\begin{tabular}{@{}R l R R@{}}
+				\toprule
+				x & $b_i$ & x - b_i & 2(x - b_i) \\
+				\midrule
+				1.1 & $b_0 = \red{\mathbf{1}}$ & 0.1 & 0.2 \\
+				0.2 & $b_1 = \red{\mathbf{0}}$ & 0.2 & 0.4 \\
+				\blue{0.4} & $b_2 = \red{\mathbf{0}}$ & 0.4 & 0.8 \\
+				0.8 & $b_3 = \red{\mathbf{0}}$ & 0.8 & 1.6 \\
+				1.6 & $b_4 = \red{\mathbf{1}}$ & 0.6 & 1.2 \\
+				1.2 & $b_5 = \red{\mathbf{1}}$ & 0.2 & 0.4 \\
+				\blue{0.4} & \ldots & \ldots & \ldots \\
+				\bottomrule
+			\end{tabular}
+		\end{center}
+		\gray{\blue{0.4} wiederholt sich $\Rightarrow$ $1.1 = 1.0\overline{0011}_2$ (periodisch)}
+\begin{lstlisting}
+int current_bit;
+while (x != 0) {
+  if (x >= 1) current_bit = 1;
+  else current_bit = 0;
+  std::cout << current_bit;
+  x = 2 * (x - current_bit);
+}
+\end{lstlisting}
+
+		\begin{warnung}{Achtung: nur für $0 < x < 2$!}
+			Erstes Bit $b_0$ ist die Stelle vor dem Komma.
+		\end{warnung}
+
+	\subsection{Goldene Regeln}
+
+		\begin{kasten}{Fliesskomma: nie \ldots}
+			\begin{enumerate}
+				\item auf Gleichheit testen:\\ \lstinline|0.1 + 0.2 != 0.3| \gray{(\texttt{double})}
+				\item stark unterschiedlich grosse Zahlen addieren \\
+					$\Rightarrow$ bei Summen \textbf{zuerst die kleinen} Werte addieren
+				\item fast gleiche Werte subtrahieren
+			\end{enumerate}
+		\end{kasten}
+\par}
