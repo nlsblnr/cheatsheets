@@ -21,6 +21,23 @@ rational operator+(rational a,
 // a + b ruft operator+(a, b) auf
 \end{lstlisting}
 
+	\subsection{Beispiel: \texttt{+=} überladen}
+\begin{lstlisting}
+// POST: b has been added to a;
+//       return value is a
+rational& operator+=(rational& a,
+                     rational b) {
+  a.n = a.n * b.d + a.d * b.n;
+  a.d = a.d * b.d;
+  return a;
+}
+\end{lstlisting}
+		\begin{kasten}{Zwei Referenzen!}
+			\raggedright
+			\lstinline|rational& a|: \texttt{a} wird verändert $\Rightarrow$ Referenz, sonst nur Kopie geändert.\\
+			\lstinline|rational&| zurück: Resultat ist \texttt{a} selbst (L-Wert) wie beim eingebauten \texttt{+=}, z.\,B. \lstinline|(r += s) += t|
+		\end{kasten}
+
 	\subsection{Beispiel: \texttt{<{}<} überladen}
 \begin{lstlisting}
 // POST: r has been written to o
