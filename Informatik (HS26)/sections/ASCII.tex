@@ -1,38 +1,36 @@
 % !TEX root = ../cheatsheet.tex
-% Table generated with a script: printable ASCII 32-126, decimal code and character.
+% Printable ASCII 32-126 (decimal code and character), one paragraph per row so it can break across columns.
 \section{ASCII-Tabelle}
 
-	\begin{center}
-		\setlength{\tabcolsep}{2.5pt}
-		{\ttfamily\linespread{0.95}\selectfont
-			\begin{tabular}{@{}r l|r l|r l|r l@{}}
-				\gray{32} & \textsc{sp} & \gray{56} & \char56 & \gray{80} & \char80 & \gray{104} & \char104 \\
-				\gray{33} & \char33 & \gray{57} & \char57 & \gray{81} & \char81 & \gray{105} & \char105 \\
-				\gray{34} & \char34 & \gray{58} & \char58 & \gray{82} & \char82 & \gray{106} & \char106 \\
-				\gray{35} & \char35 & \gray{59} & \char59 & \gray{83} & \char83 & \gray{107} & \char107 \\
-				\gray{36} & \char36 & \gray{60} & \char60 & \gray{84} & \char84 & \gray{108} & \char108 \\
-				\gray{37} & \char37 & \gray{61} & \char61 & \gray{85} & \char85 & \gray{109} & \char109 \\
-				\gray{38} & \char38 & \gray{62} & \char62 & \gray{86} & \char86 & \gray{110} & \char110 \\
-				\gray{39} & \textquotesingle & \gray{63} & \char63 & \gray{87} & \char87 & \gray{111} & \char111 \\
-				\gray{40} & \char40 & \gray{64} & \char64 & \gray{88} & \char88 & \gray{112} & \char112 \\
-				\gray{41} & \char41 & \gray{65} & \char65 & \gray{89} & \char89 & \gray{113} & \char113 \\
-				\gray{42} & \char42 & \gray{66} & \char66 & \gray{90} & \char90 & \gray{114} & \char114 \\
-				\gray{43} & \char43 & \gray{67} & \char67 & \gray{91} & \char91 & \gray{115} & \char115 \\
-				\gray{44} & \char44 & \gray{68} & \char68 & \gray{92} & \char92 & \gray{116} & \char116 \\
-				\gray{45} & \char45 & \gray{69} & \char69 & \gray{93} & \char93 & \gray{117} & \char117 \\
-				\gray{46} & \char46 & \gray{70} & \char70 & \gray{94} & \char94 & \gray{118} & \char118 \\
-				\gray{47} & \char47 & \gray{71} & \char71 & \gray{95} & \_ & \gray{119} & \char119 \\
-				\gray{48} & \char48 & \gray{72} & \char72 & \gray{96} & \textasciigrave & \gray{120} & \char120 \\
-				\gray{49} & \char49 & \gray{73} & \char73 & \gray{97} & \char97 & \gray{121} & \char121 \\
-				\gray{50} & \char50 & \gray{74} & \char74 & \gray{98} & \char98 & \gray{122} & \char122 \\
-				\gray{51} & \char51 & \gray{75} & \char75 & \gray{99} & \char99 & \gray{123} & \char123 \\
-				\gray{52} & \char52 & \gray{76} & \char76 & \gray{100} & \char100 & \gray{124} & \char124 \\
-				\gray{53} & \char53 & \gray{77} & \char77 & \gray{101} & \char101 & \gray{125} & \char125 \\
-				\gray{54} & \char54 & \gray{78} & \char78 & \gray{102} & \char102 & \gray{126} & \char126 \\
-				\gray{55} & \char55 & \gray{79} & \char79 & \gray{103} & \char103 & & \\
-			\end{tabular}
-		}
-	\end{center}
+	{\ttfamily\linespread{0.95}\selectfont
+	\newcommand{\asc}[2]{\makebox[1.5em][r]{#1}\hspace{2.5pt}\makebox[1.1em][l]{#2}}
+	\newcommand{\ascsep}{\hspace{2.5pt}\vrule height 8.4pt depth 3.0pt\hspace{2.5pt}}
+	\newcommand{\ascrow}[8]{\centerline{\asc{#1}{#2}\ascsep\asc{#3}{#4}\ascsep\asc{#5}{#6}\ascsep\asc{#7}{#8}}}
+	\ascrow{\gray{32}}{\textsc{sp}}{\gray{56}}{\char56}{\gray{80}}{\char80}{\gray{104}}{\char104}
+	\ascrow{\gray{33}}{\char33}{\gray{57}}{\char57}{\gray{81}}{\char81}{\gray{105}}{\char105}
+	\ascrow{\gray{34}}{\char34}{\gray{58}}{\char58}{\gray{82}}{\char82}{\gray{106}}{\char106}
+	\ascrow{\gray{35}}{\char35}{\gray{59}}{\char59}{\gray{83}}{\char83}{\gray{107}}{\char107}
+	\ascrow{\gray{36}}{\char36}{\gray{60}}{\char60}{\gray{84}}{\char84}{\gray{108}}{\char108}
+	\ascrow{\gray{37}}{\char37}{\gray{61}}{\char61}{\gray{85}}{\char85}{\gray{109}}{\char109}
+	\ascrow{\gray{38}}{\char38}{\gray{62}}{\char62}{\gray{86}}{\char86}{\gray{110}}{\char110}
+	\ascrow{\gray{39}}{\textquotesingle}{\gray{63}}{\char63}{\gray{87}}{\char87}{\gray{111}}{\char111}
+	\ascrow{\gray{40}}{\char40}{\gray{64}}{\char64}{\gray{88}}{\char88}{\gray{112}}{\char112}
+	\ascrow{\gray{41}}{\char41}{\gray{65}}{\char65}{\gray{89}}{\char89}{\gray{113}}{\char113}
+	\ascrow{\gray{42}}{\char42}{\gray{66}}{\char66}{\gray{90}}{\char90}{\gray{114}}{\char114}
+	\ascrow{\gray{43}}{\char43}{\gray{67}}{\char67}{\gray{91}}{\char91}{\gray{115}}{\char115}
+	\ascrow{\gray{44}}{\char44}{\gray{68}}{\char68}{\gray{92}}{\char92}{\gray{116}}{\char116}
+	\ascrow{\gray{45}}{\char45}{\gray{69}}{\char69}{\gray{93}}{\char93}{\gray{117}}{\char117}
+	\ascrow{\gray{46}}{\char46}{\gray{70}}{\char70}{\gray{94}}{\char94}{\gray{118}}{\char118}
+	\ascrow{\gray{47}}{\char47}{\gray{71}}{\char71}{\gray{95}}{\_}{\gray{119}}{\char119}
+	\ascrow{\gray{48}}{\char48}{\gray{72}}{\char72}{\gray{96}}{\textasciigrave}{\gray{120}}{\char120}
+	\ascrow{\gray{49}}{\char49}{\gray{73}}{\char73}{\gray{97}}{\char97}{\gray{121}}{\char121}
+	\ascrow{\gray{50}}{\char50}{\gray{74}}{\char74}{\gray{98}}{\char98}{\gray{122}}{\char122}
+	\ascrow{\gray{51}}{\char51}{\gray{75}}{\char75}{\gray{99}}{\char99}{\gray{123}}{\char123}
+	\ascrow{\gray{52}}{\char52}{\gray{76}}{\char76}{\gray{100}}{\char100}{\gray{124}}{\char124}
+	\ascrow{\gray{53}}{\char53}{\gray{77}}{\char77}{\gray{101}}{\char101}{\gray{125}}{\char125}
+	\ascrow{\gray{54}}{\char54}{\gray{78}}{\char78}{\gray{102}}{\char102}{\gray{126}}{\char126}
+	\ascrow{\gray{55}}{\char55}{\gray{79}}{\char79}{\gray{103}}{\char103}{}{}
+	\par}
 
 	{\raggedright
 	Steuerzeichen: \gray{0}~\lstinline|'\0'|, \gray{9}~\lstinline|'\t'|, \gray{10}~\lstinline|'\n'|, \gray{127}~DEL\\
