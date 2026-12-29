@@ -1,0 +1,34 @@
+% !TEX root = ../cheatsheet.tex
+\section{Overloading}
+
+	\begin{warnung}{Achtung: Funktion = Signatur!}
+		\raggedright
+		Eine Funktion ist definiert durch Name + Anzahl \& Typen der Parameter. Gleicher Name mit anderen Parametern ist erlaubt, der Rückgabetyp zählt \textbf{nicht}:
+\begin{lstlisting}
+int    f(int x);
+double f(double x);      // ok
+int    f(int x, int y);  // ok
+double f(int x);         // Fehler!
+\end{lstlisting}
+	\end{warnung}
+
+	\subsection{Operator Overloading}
+
+		{\raggedright Operator \ph{op} ist eine Funktion namens \lstinline|operator|\ph{op}, z.\,B. \lstinline|operator+|, \lstinline|operator==|, \lstinline|operator<<|.\par}
+\begin{lstlisting}
+rational operator+(rational a,
+                   rational b);
+// a + b ruft operator+(a, b) auf
+\end{lstlisting}
+
+	\subsection{Beispiel: \texttt{<{}<} überladen}
+\begin{lstlisting}
+// POST: r has been written to o
+std::ostream& operator<<(
+    std::ostream& o, rational r) {
+  return o << r.n << "/" << r.d;
+}
+
+std::cout << r << "\n";  // 1/2
+\end{lstlisting}
+		{\raggedright\gray{Rückgabe \lstinline|std::ostream&|, damit Ketten wie \lstinline|std::cout << a << b| gehen. \texttt{o} als Referenz: Streams kann man nicht kopieren.}\par}

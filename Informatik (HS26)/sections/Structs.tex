@@ -27,6 +27,6 @@ rational add(rational a,
 		{\raggedright
 		Zuweisung, Übergabe und Rückgabe \textbf{by value kopieren alle Members}. Ohne Kopie und unveränderbar: \lstinline|const rational&|.\par}
 
-	\begin{warnung}{Achtung: keine Operatoren für Structs!}
-		\raggedright \lstinline|a == b|, \lstinline|a + b|, \lstinline|std::cout << a| gehen nicht automatisch, sie müssen selbst definiert werden (Operator-Überladung).
+	\begin{warnung}{Achtung: keine Operatoren!}
+		\raggedright \lstinline|a == b|, \lstinline|a + b|, \lstinline|std::cout << a| gehen nicht automatisch, für Structs müssen sie selbst definiert werden ($\to$ Operator Overloading).
 	\end{warnung}
