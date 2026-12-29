@@ -49,3 +49,18 @@ std::ostream& operator<<(
 std::cout << r << "\n";  // 1/2
 \end{lstlisting}
 		{\raggedright\gray{Rückgabe \lstinline|std::ostream&|, damit Ketten wie \lstinline|std::cout << a << b| gehen. \texttt{o} als Referenz: Streams kann man nicht kopieren.}\par}
+
+	\subsection{Beispiel: \texttt{>{}>} überladen}
+\begin{lstlisting}
+// PRE:  in starts with a rational
+//       number of the form "n/d"
+// POST: r has been read from in
+std::istream& operator>>(
+    std::istream& in, rational& r) {
+  char c;  // Trennzeichen, z.B. '/'
+  return in >> r.n >> c >> r.d;
+}
+
+std::cin >> r;  // Eingabe: 1/2
+\end{lstlisting}
+		{\raggedright\gray{\texttt{r} als Referenz, da es verändert wird.}\par}
