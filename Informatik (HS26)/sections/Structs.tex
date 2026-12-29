@@ -1,0 +1,32 @@
+% !TEX root = ../cheatsheet.tex
+\section{Structs}
+
+	\subsection{Definition \& Verwendung}
+\begin{lstlisting}
+struct rational {
+  int n;
+  int d;  // INV: d != 0
+};        // ; nicht vergessen!
+
+rational r = {1, 2}; // n=1, d=2
+r.n = 3;             // Zugriff: .
+\end{lstlisting}
+		\gray{Ohne Initialisierung (\lstinline|rational r;|) haben \texttt{int}-Members undefinierte Werte.}
+
+	\subsection{Structs in Funktionen}
+\begin{lstlisting}
+// POST: return value is a + b
+rational add(rational a,
+             rational b) {
+  rational result;
+  result.n = a.n * b.d + a.d * b.n;
+  result.d = a.d * b.d;
+  return result;
+}
+\end{lstlisting}
+		{\raggedright
+		Zuweisung, Übergabe und Rückgabe \textbf{by value kopieren alle Members}. Ohne Kopie und unveränderbar: \lstinline|const rational&|.\par}
+
+	\begin{warnung}{Achtung: keine Operatoren für Structs!}
+		\raggedright \lstinline|a == b|, \lstinline|a + b|, \lstinline|std::cout << a| gehen nicht automatisch, sie müssen selbst definiert werden (Operator-Überladung).
+	\end{warnung}

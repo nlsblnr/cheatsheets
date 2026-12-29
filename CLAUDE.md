@@ -65,6 +65,8 @@ echten `\input` entfernen.
 - Mathe-Shortcuts: `\N \Z \Q \R`, `\bigO`, `\floor{}`, `\ceil*{}`, `\mat{A}`, `\bm{a \\ b}`, `\dd x`,
   `\impl`, `\ifff`; Farben `\red{}`, `\blue{}`, `\gray{}`.
 - `\newcolumn` springt in die nächste Spalte.
+- Informatik nutzt `\raggedcolumns` vor `multicols*` (Spalten von oben gefüllt, keine gestreckten Lücken
+  vor Boxen am Spaltenende).
 - Die ursprünglichen Beispiel-Sections des TAs (mit Anwendungsbeispielen aller Bausteine) liegen in
   der Git-History: `git show 2646377:"Informatik (HS26)/sections/<Datei>.tex"`
   (Start_Here, Headings_and_Lists, Math, Tables, Pictures_and_Boxes, Code_and_Pseudocode,
