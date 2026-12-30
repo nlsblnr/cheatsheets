@@ -1,0 +1,83 @@
+% !TEX root = ../cheatsheet.tex
+\section{Lineare Abbildungen}
+
+	% Notation: Basen \cB, \cC (statt Schnörkelschrift), Abbildung F, Koordinatenabb. k
+	\newcommand{\cB}{\mathcal{B}}
+	\newcommand{\cC}{\mathcal{C}}
+	\newcommand{\nB}{\widetilde{\mathcal{B}}}% neue Basen
+	\newcommand{\nC}{\widetilde{\mathcal{C}}}
+	% \hinrueck[<Stil>]{<oben>}{<unten>}{<abwärts>}{<aufwärts>}: vertikales Pfeilpaar, Label links/rechts
+	\newcommand{\hinrueck}[5][]{
+		\draw[->,#1] ([xshift=-1.5pt]#2.south) -- node[left]{$#4$} ([xshift=-1.5pt]#2.south |- #3.north);
+		\draw[<-,#1] ([xshift=1.5pt]#2.south) -- node[right]{$#5$} ([xshift=1.5pt]#2.south |- #3.north);}
+	\tikzset{diag/.style={>={Stealth[length=4pt]}, line width=0.5pt, inner sep=2pt, baseline}}
+
+	\subsection{Definition}
+
+		{\raggedright
+		$F: X \to Y$ linear $:\Leftrightarrow$ $\forall\, x_1,x_2,x \in X$, $\alpha \in \R$:\par
+		\textbf{1.} \mbox{$F(x_1+x_2)=F(x_1)+F(x_2)$}\par
+		\textbf{2.} \mbox{$F(\alpha x)=\alpha F(x)$}\par
+		\paragraph{Isomorphismus} linear \& \textbf{bijektiv}. $F\inv$ ist dann \textbf{immer auch linear}.\par
+		\paragraph{Automorphismus} Isomorphismus $X \to X$.\par}
+
+	\subsection{Kern \& Bild}
+
+		{\raggedright
+		$\Kern F$ ist UR von $X$, \ $\Bild F$ ist UR von $Y$.\par
+		\fbox{$F$ injektiv $\Leftrightarrow$ $\Kern F = \{0\}$}\par}
+
+	\subsection{Abbildungsmatrix $A$}
+
+		{\raggedright
+		\textbf{Spalten von $A$ = Bilder der Basisvektoren von $X$}, in Koord. bzgl. Basis $\cC$ von $Y$:
+		\mbox{$j$-te Spalte $= k_{\cC}(F(b_j))$}, \mbox{$\cB=\{b_1,\dots,b_n\}$}.\par
+		$k_{\cB}$: Vektor $\mapsto$ Koordinaten bzgl. $\cB$.\par}
+
+		\subsubsection{Isomorphismus}
+		{\centering
+		\begin{tikzpicture}[diag]
+			\node (X) at (0,1.35) {$X$}; \node (Y) at (2.7,1.35) {$Y$};
+			\node (n) at (0,0) {$\R^n$}; \node (m) at (2.7,0) {$\R^n$};
+			\node[left] at (X.west) {$\cB:$}; \node[right] at (Y.east) {$:\cC$};
+			\draw[->] ([yshift=1.5pt]X.east) -- node[above]{$F$} ([yshift=1.5pt]Y.west);
+			\draw[<-] ([yshift=-1.5pt]X.east) -- node[below]{$F\inv$} ([yshift=-1.5pt]Y.west);
+			\draw[->] ([yshift=1.5pt]n.east) -- node[above]{$A$} ([yshift=1.5pt]n.east -| m.west);
+			\draw[<-] ([yshift=-1.5pt]n.east) -- node[below]{$A\inv$} ([yshift=-1.5pt]n.east -| m.west);
+			\hinrueck{X}{n}{k_{\cB}}{k_{\cB}\inv}
+			\hinrueck{Y}{m}{k_{\cC}}{k_{\cC}\inv}
+		\end{tikzpicture}\par}
+
+		\subsubsection{Basiswechsel}
+		{\centering
+		\begin{tikzpicture}[diag, neu/.style={red!80!black}]
+			\node[neu] (N) at (0,2.7) {$\R^n$}; \node[neu] (M) at (2.7,2.7) {$\R^m$};
+			\node (X) at (0,1.35) {$X$}; \node (Y) at (2.7,1.35) {$Y$};
+			\node (n) at (0,0) {$\R^n$}; \node (m) at (2.7,0) {$\R^m$};
+			\draw[->,neu] (N) -- node[above]{$B$} (M);
+			\draw[->] (X) -- node[above]{$F$} (Y);
+			\draw[->] (n) -- node[above]{$A$} (m);
+			\hinrueck[neu]{N}{X}{k_{\nB}\inv}{k_{\nB}}
+			\hinrueck[neu]{M}{Y}{k_{\nC}\inv}{k_{\nC}}
+			\hinrueck{X}{n}{k_{\cB}}{k_{\cB}\inv}
+			\hinrueck{Y}{m}{k_{\cC}}{k_{\cC}\inv}
+			\node[neu] at (-1.1,2.03) {$\nB:$}; \node[neu] at (3.8,2.03) {$:\nC$};
+			\node at (-1.1,0.68) {$\cB:$}; \node at (3.8,0.68) {$:\cC$};
+		\end{tikzpicture}\par}
+		\[ B = \underbrace{k_{\nC}\, k_{\cC}\inv\vphantom{k_{\nB}\inv}}_{S\inv}\; A\; \underbrace{k_{\cB}\, k_{\nB}\inv}_{T} \]
+		{\centering\fbox{$B = S\inv A\, T \ \Leftrightarrow\ A = S B\, T\inv$}\par}
+
+		\subsubsection{Transponierte Abbildung}
+		{\centering
+		\begin{tikzpicture}[diag, tr/.style={red!80!black}]
+			\node (X) at (0,1.35) {$X$}; \node (Y) at (2.7,1.35) {$Y$};
+			\node (n) at (0,0) {$\R^n$}; \node (m) at (2.7,0) {$\R^m$};
+			\node[left] at (X.west) {$\cB:$}; \node[right] at (Y.east) {$:\cC$};
+			\draw[->] (X) -- node[above]{$F$} (Y);
+			\draw[->] (n) -- node[above]{$A$} (m);
+			\draw[->,tr] (Y.north west) to[bend right=25] node[above]{$F\T$} (X.north east);
+			\draw[->,tr] (m.south west) to[bend left=25] node[below]{$A\T$} (n.south east);
+			\hinrueck{X}{n}{k_{\cB}}{k_{\cB}\inv}
+			\hinrueck{Y}{m}{k_{\cC}}{k_{\cC}\inv}
+		\end{tikzpicture}\par
+		$F\T: Y \to X$, \ $F\T = k_{\cB}\inv A\T k_{\cC}$\par}
