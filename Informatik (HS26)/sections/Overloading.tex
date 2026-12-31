@@ -70,7 +70,8 @@ std::cin >> r;  // Eingabe: 1/2
 // frei: a+b -> operator+(a, b)
 rational operator+(rational a,
                    rational b);
-// Member: a+b -> a.operator+(b)
+// in Klasse (Member): a+b ->
+	a.operator+(b)
 rational operator+(rational b)
   const;  // a = *this
 \end{lstlisting}
