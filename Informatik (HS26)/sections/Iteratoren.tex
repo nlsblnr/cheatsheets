@@ -1,0 +1,38 @@
+% !TEX root = ../cheatsheet.tex
+\section{Iteratoren}
+	{\raggedright
+	Gibt es für \textbf{alle Container} (\texttt{vector}, \texttt{list}, \texttt{set}, \dots): \lstinline|c.begin()|, \lstinline|c.end()|.\par}
+\begin{lstlisting}
+std::vector<int> v = {1, 2, 3};
+
+for (std::vector<int>::iterator
+       it = v.begin();
+       it != v.end(); ++it) {
+  *it = -*it;  // v = {-1, -2, -3}
+}
+// kürzer: auto it = v.begin();
+\end{lstlisting}
+	{\setlength{\tabcolsep}{3pt}\noindent\begin{tabularx}{\columnwidth}{@{}lX@{}}
+			\toprule
+			\lstinline|*it| & lesen/schreiben \\
+			\lstinline|++it| & zum nächsten Element \\
+			\lstinline|it != c.end()| & Ende erreicht? \\
+			\bottomrule
+		\end{tabularx}\par}
+	{\raggedright\gray{Für \texttt{const}-Container: \texttt{const\_iterator} (\texttt{*it} nur lesen).}\par}
+
+	\begin{warnung}{Achtung: \texttt{end()} zeigt \emph{hinter} das letzte Element!}
+		\begin{center}
+		\begin{tikzpicture}[x=0.75cm, y=0.5cm, font=\footnotesize]
+			\foreach \v [count=\i from 0] in {1,2,3} {
+				\draw (\i,0) rectangle ++(1,1);
+				\node at (\i+0.5,0.5) {\texttt{\v}};
+			}
+			\draw[dashed, red] (3,0) rectangle ++(1,1);
+			\draw[->, thick] (0.5,2.1) node[above] {\texttt{begin()}} -- (0.5,1.1);
+			\draw[->, thick, red] (3.5,2.1) node[above] {\texttt{end()}} -- (3.5,1.1);
+		\end{tikzpicture}
+		\end{center}
+		{\raggedright
+		\lstinline|*c.end()| ist \textbf{undefiniert}! Leerer Container: \lstinline|begin() == end()|.\par}
+	\end{warnung}
