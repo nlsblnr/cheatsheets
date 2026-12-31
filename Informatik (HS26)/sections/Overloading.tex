@@ -64,3 +64,22 @@ std::istream& operator>>(
 std::cin >> r;  // Eingabe: 1/2
 \end{lstlisting}
 		{\raggedright\gray{\texttt{r} als Referenz, da es verändert wird.}\par}
+
+	\subsection{Operator: frei vs.\ Member}
+\begin{lstlisting}
+// frei: a+b -> operator+(a, b)
+rational operator+(rational a,
+                   rational b);
+// Member: a+b -> a.operator+(b)
+rational operator+(rational b)
+  const;  // a = *this
+\end{lstlisting}
+	{\small\setlength{\tabcolsep}{2pt}\noindent
+	\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}X@{}}
+		\toprule
+		\textbf{Member nötig} & \lstinline|=|, \lstinline|[]|, \lstinline|()|, \lstinline|->|, Konversion (\lstinline|operator double()|) \\
+		\textbf{frei nötig} & \lstinline|<<|, \lstinline|>>| (links steht der Stream, nicht die eigene Klasse) \\
+		\textbf{frei besser} & symmetrische wie \lstinline|+|, \lstinline|==|: \lstinline|2 + r| geht nur frei (Member: links keine Konversion) \\
+		\bottomrule
+	\end{tabularx}\par}
+	{\raggedright\gray{Freie Funktion + \texttt{private}-Members: Getter benutzen oder in der Klasse als \texttt{friend} deklarieren.}\par}
