@@ -1,0 +1,104 @@
+% !TEX root = ../cheatsheet.tex
+\section{Klassen}
+
+	\subsection{Datenkapselung}
+\begin{lstlisting}
+class rational {
+public:   // von aussen sichtbar
+  // POST: return value is numerator
+  int numerator() const {
+    return n;  // private: ok
+  }
+  // POST: numerator set to value
+  void set_numerator(int value) {
+    n = value;
+  }
+  int denominator() const {
+    return d;
+  }
+  // PRE: value != 0
+  void set_denominator(int value) {
+    assert(value != 0);
+    d = value;
+  }
+private:  // nur in Klasse sichtbar
+  int n;
+  int d;  // INV: d != 0
+};
+
+x.set_numerator(10); // Aufruf
+r.d--;  // Fehler: private!
+\end{lstlisting}
+		{\raggedright
+		\textbf{Member functions} haben Zugriff auf private Daten. Scope eines Members = \textbf{ganze Klasse} (unabhängig von der Reihenfolge).
+		\lstinline|class|: default \lstinline|private|, \lstinline|struct|: default \lstinline|public|.\par}
+
+	\begin{warnung}{Achtung: const-Objekt $\Rightarrow$ nur const member functions!}
+\begin{lstlisting}
+rational x;
+x.set_numerator(10);   // ok
+const rational y = x;
+int n = y.numerator(); // ok
+y.set_numerator(10);   // Fehler!
+\end{lstlisting}
+		\lstinline|const| nach \lstinline|()|: Funktion verändert das Objekt nicht.
+	\end{warnung}
+
+	\subsection{Konstruktoren}
+\begin{lstlisting}
+class rational {
+  int n;
+  int d;  // INV: d != 0
+public:
+  // PRE: den != 0
+  rational(int num, int den)
+    : n(num), d(den) { // Init-Liste
+    assert(den != 0);
+  }
+  rational(int num)  // num/1
+    : n(num), d(1) {}
+  rational()  // Default: 0/1
+    : n(0), d(1) {}
+};
+\end{lstlisting}
+		{\raggedright
+		Name = Klassenname, \textbf{kein Rückgabetyp}. Overloading wie bei Funktionen.\par}
+
+		\subsubsection{Verwendung}
+\begin{lstlisting}
+rational r;      // rational()
+rational r = 2;  // rational(2)
+rational r(2, 3);
+rational r = rational(3);
+\end{lstlisting}
+
+	\subsection{Konversion rational $\to$ double}
+\begin{lstlisting}
+// nur als member function möglich:
+operator double() const {
+  return double(n) / d;
+}
+
+double x = r;  // 2/3 -> 0.666...
+\end{lstlisting}
+		\gray{Kein Rückgabetyp (= \texttt{double}).}
+
+	\subsection{Out-of-class Definition}
+\begin{lstlisting}
+// rational.h
+class rational {
+  int n;
+  ...
+public:
+  int numerator() const; // Dekl.
+  ...
+};
+
+// rational.cpp (o. gleiche Datei)
+#include "rational.h"
+int rational::numerator() const {
+  return n;
+}
+\end{lstlisting}
+		{\raggedright
+		\lstinline|rational::| vor dem Funktionsnamen, \lstinline|const| auch in der Definition.\par}
