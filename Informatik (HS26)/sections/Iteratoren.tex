@@ -19,7 +19,19 @@ for (std::vector<int>::iterator
 			\lstinline|it != c.end()| & Ende erreicht? \\
 			\bottomrule
 		\end{tabularx}\par}
-	{\raggedright\gray{Für \texttt{const}-Container: \texttt{const\_iterator} (\texttt{*it} nur lesen).}\par}
+
+	\subsection{const\_iterator}
+		{\raggedright Für \texttt{const}-Container: \texttt{*it} nur \textbf{lesen} (\texttt{*it = 0} $\Rightarrow$ Fehler).\par}
+\begin{lstlisting}
+const std::vector<int> x = {1,2,3};
+std::vector<int>::const_iterator it;
+for (it = x.begin();
+     it != x.end(); ++it) {
+  std::cout << *it; // nur lesen
+}
+// oder: auto it = x.begin()
+\end{lstlisting}
+		{\raggedright\gray{\texttt{auto} wählt bei const-Container automatisch \texttt{const\_iterator}.}\par}
 
 	\begin{warnung}{Achtung: \texttt{end()} zeigt \emph{hinter} das letzte Element!}
 		\begin{center}
